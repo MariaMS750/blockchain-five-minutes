@@ -101,8 +101,23 @@ html[data-lang=ar] .mb b{font-family:"IBM Plex Sans Arabic",sans-serif}
 .mlink{height:30px;display:flex;align-items:center;gap:8px;padding-inline-start:26px;color:var(--ok);font-weight:800;font-size:14px}
 .mlink i{font-style:normal;font-family:"IBM Plex Mono",monospace;direction:ltr}
 @media(max-width:760px){.hwrap{grid-template-columns:1fr}}
+
+.sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky svg{position:absolute}
+.sky .crescent{width:clamp(44px,6vw,76px);top:16px;inset-inline-end:4%;animation:rise 1.4s ease-out both}
+.sky .st{width:clamp(14px,2vw,22px);height:clamp(14px,2vw,22px);opacity:0;animation:pop 1.6s ease-out both}
+.sky .s1{top:14%;inset-inline-start:2%;animation-delay:.1s}
+.sky .s2{top:44%;inset-inline-end:2.5%;animation-delay:.35s}
+.sky .s3{bottom:12%;inset-inline-start:3.5%;animation-delay:.6s}
+.sky .s4{top:6%;inset-inline-end:22%;width:10px;height:10px;animation-delay:.8s}
+@keyframes pop{0%{opacity:0;transform:translateY(14px) scale(.3) rotate(-30deg)}70%{opacity:1;transform:translateY(-3px) scale(1.12)}100%{opacity:.95;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateY(16px) rotate(-12deg)}100%{opacity:1;transform:none}}
+#start .wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.sky .st,.sky .crescent{animation:none;opacity:.95}}
+@media(max-width:760px){.sky .s2,.sky .s3{display:none}}
+
 </style>
-<section class="band purple" id="start" aria-labelledby="h-start">
+<section class="band purple" id="start" aria-labelledby="h-start" style="position:relative;overflow:hidden"><div class="sky" aria-hidden="true"><svg class="crescent" viewBox="0 0 100 100"><path d="M62 6a44 44 0 1 0 32 70A36 36 0 0 1 62 6z" fill="#ffb24d"/></svg><svg class="st s1" viewBox="0 0 24 24"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#ffb24d"/></svg><svg class="st s2" viewBox="0 0 24 24"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#ffb24d"/></svg><svg class="st s3" viewBox="0 0 24 24"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#ffb24d"/></svg><svg class="st s4" viewBox="0 0 24 24"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#ffb24d"/></svg></div>
   <div class="wrap hwrap">
     <div>
       <div class="meta">
