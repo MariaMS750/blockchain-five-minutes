@@ -543,7 +543,7 @@ function openBot(mode){
   botMode=mode||"menu";
   $("bot").hidden=false;$("botBtn").setAttribute("aria-expanded","true");
   renderBot();
-  $("bot").focus?.();
+  $("bot").focus();
 }
 function closeBot(){$("bot").hidden=true;$("botBtn").setAttribute("aria-expanded","false");$("botBtn").focus()}
 
