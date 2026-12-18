@@ -94,6 +94,18 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
       <rect x="106" y="34" width="20" height="40" rx="3" fill="#e85a9b" transform="rotate(8 116 54)"/><rect x="128" y="32" width="20" height="42" rx="3" fill="#5bbfae"/>
       <path d="M62 44h12M86 40h12M132 42h12M110 44h12" transform="rotate(0)"/>
     </g></symbol>
+    <symbol id="dm" viewBox="0 0 200 170"><g stroke="#2a1d47" stroke-width="3" stroke-linejoin="round">
+      <polygon points="58,74 66,40 80,32 86,74" fill="#9fdcef"/><polygon points="66,40 80,32 76,74 58,74" fill="#d8f3fb"/>
+      <polygon points="84,74 92,48 102,44 106,74" fill="#b89cf0"/><polygon points="92,48 102,44 98,74 84,74" fill="#e6d8ff"/>
+      <rect x="128" y="22" width="8" height="54" rx="3" fill="#94613a" transform="rotate(28 132 49)"/>
+      <path d="M106 30 Q128 12 156 24 Q130 22 112 36 Z" fill="#c9d1d9"/>
+    </g></symbol>
+    <symbol id="dc" viewBox="0 0 200 170"><g stroke="#2a1d47" stroke-width="3" stroke-linejoin="round">
+      <path d="M78 22 h44 v10 q0 26 -22 30 q-22 -4 -22 -30 z" fill="#f6cf57"/>
+      <path d="M78 28 q-16 0 -14 12 q2 10 16 10 M122 28 q16 0 14 12 q-2 10 -16 10" fill="none"/>
+      <rect x="95" y="60" width="10" height="8" fill="#d9a92b"/><rect x="82" y="66" width="36" height="10" rx="3" fill="#94613a"/>
+      <path d="M100 32 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#fff" stroke-width="2"/>
+    </g></symbol>
   </defs>
 </svg>
 
@@ -111,7 +123,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
 <header class="top">
   <div class="wrap">
     <div class="logo"><i style="background:var(--pink)"></i><i style="background:var(--yel);margin-left:-12px"></i><i style="background:var(--teal);margin-left:-12px"></i><span>Chain<b>Adventure</b></span></div>
-    <div class="score" id="score" aria-live="polite">★ 0/5</div>
+    <div class="score" id="score" aria-live="polite">★ 0/7</div>
   </div>
 </header>
 
@@ -166,13 +178,36 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
     <div class="wrap">
       <div class="badge">★ A game for curious kids ★</div>
       <h1>Learn how blockchain works, one block at a time!</h1>
-      <p>Hop across 5 floating islands. Each one you finish adds a new link to your chain.</p>
+      <p>Hop across 7 floating islands. Each one you finish adds a new link to your chain.</p>
       <div class="btns">
         <button class="pink" type="button" data-act="play">▶ Start the quest</button>
         <button class="yel" type="button" data-act="chat">Ask Blip</button>
       </div>
     </div>
   </div>
+<style>
+.what{padding:30px 0 8px;text-align:center}
+.what h2{margin-bottom:4px}
+.what>.wrap>p{color:var(--mute);max-width:36ch;margin:0 auto 18px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:left}
+.st3{position:relative;background:#fff;border:4px solid var(--ink);border-radius:24px;padding:18px 16px 14px;box-shadow:0 6px 0 var(--ink)}
+.st3 .n{position:absolute;top:-16px;left:-10px;width:44px;height:44px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;color:#fff}
+.st3 svg{width:110px;height:72px;display:block;margin:0 auto 4px}
+.st3 h3{font-size:20px;margin-bottom:2px}
+.st3 p{font-size:16px;color:var(--mute);margin:0}
+@media(max-width:700px){.steps3{grid-template-columns:1fr}}
+</style>
+  <section class="what dots" aria-labelledby="h-what">
+    <div class="wrap">
+      <h2 id="h-what">What is a blockchain?</h2>
+      <p>A shared record book that is very hard to change secretly. Three tiny ideas:</p>
+      <div class="steps3">
+        <div class="st3"><span class="n" style="background:var(--pink)">1</span><svg viewBox="55 12 90 68" aria-hidden="true"><use href="#d0" x="0" y="0" width="200" height="170"/></svg><h3>Write it in a block</h3><p>Records like “Mia gave 2 books” go into a box called a block.</p></div>
+        <div class="st3"><span class="n" style="background:var(--teal)">2</span><svg viewBox="50 30 100 50" aria-hidden="true"><use href="#d2" x="0" y="0" width="200" height="170"/></svg><h3>Link the blocks</h3><p>Each block keeps the fingerprint of the one before it, like holding hands.</p></div>
+        <div class="st3"><span class="n" style="background:#8a6bd0">3</span><svg viewBox="52 24 100 56" aria-hidden="true"><use href="#d4" x="0" y="0" width="200" height="170"/></svg><h3>Everyone keeps a copy</h3><p>Lots of friends keep the same book, so a secret change is easy to spot.</p></div>
+      </div>
+    </div>
+  </section>
   <div class="dots">
     <div class="wrap">
       <div class="mtitle"><h2>Quest map</h2><p>Finish an island to light up its chain.</p></div>
@@ -184,6 +219,43 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
       </div>
     </div>
   </div>
+<style>
+.meet{background:var(--teal);border-top:5px solid var(--ink);padding:34px 0 40px}
+.meet .wrap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center}
+.meet .pic{background:#fff;border:5px solid var(--ink);border-radius:28px;box-shadow:0 7px 0 var(--ink);padding:16px}
+.meet .pic svg{width:100%;height:auto;display:block}
+.meet small{font-family:"Baloo 2",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#1d5d54}
+.meet h2{margin:2px 0 8px}
+.meet p{font-size:18px}
+.qchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.qchips button{font-family:"Baloo 2",sans-serif;font-weight:800;min-height:48px}
+@media(max-width:640px){.meet .wrap{grid-template-columns:1fr}.meet .pic{max-width:200px;margin:0 auto}}
+</style>
+  <section class="meet" aria-labelledby="h-meet">
+    <div class="wrap">
+      <div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true" class="float">
+        <rect x="47" y="2" width="6" height="12" fill="#2a1d47"/><circle cx="50" cy="5" r="5" fill="#f6cf57" stroke="#2a1d47" stroke-width="3"/>
+        <rect x="16" y="14" width="68" height="54" rx="20" fill="#5bbfae" stroke="#2a1d47" stroke-width="5"/>
+        <rect x="26" y="26" width="48" height="30" rx="12" fill="#2a1d47"/>
+        <rect x="35" y="33" width="10" height="13" rx="3" fill="#f6cf57"/><rect x="55" y="33" width="10" height="13" rx="3" fill="#f6cf57"/>
+        <path d="M43 50 q7 4 14 0" stroke="#e85a9b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="10" y="34" width="8" height="16" rx="4" fill="#e85a9b" stroke="#2a1d47" stroke-width="3"/><rect x="82" y="34" width="8" height="16" rx="4" fill="#e85a9b" stroke="#2a1d47" stroke-width="3"/>
+        <rect x="30" y="70" width="40" height="24" rx="10" fill="#fff" stroke="#2a1d47" stroke-width="5"/>
+        <circle cx="42" cy="82" r="4" fill="#e85a9b"/><circle cx="58" cy="82" r="4" fill="#f6cf57"/>
+      </svg></div>
+      <div>
+        <small>Your guide</small>
+        <h2 id="h-meet">Meet Blip, the mini robot</h2>
+        <p>Blip loves questions! Ask what a fingerprint is, how mining works or why people cannot cheat. Blip answers in kid-friendly words and gives hints when you are stuck. (Blip uses ready-made answers, so it only knows about blockchains.)</p>
+        <div class="qchips">
+          <button type="button" data-act="askChip">What is a blockchain?</button>
+          <button type="button" data-act="askChip">How does mining work?</button>
+          <button type="button" data-act="askChip">Why can’t people cheat?</button>
+          <button type="button" data-act="askChip">Is Bitcoin a blockchain?</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </section>
 
 <style>
@@ -383,17 +455,21 @@ var GOOD=chainOf(RECS.concat(["Sam gave 3 cars"]));
 
 // ---------- progress ----------
 var LEVELS=[
-  {name:"Pack a block",sub:"A box full of records"},
-  {name:"Magic fingerprint",sub:"Each record gets a fingerprint"},
-  {name:"Link the chain",sub:"Blocks join like a chain"},
-  {name:"Catch Sneaky Fox",sub:"Find what the fox changed"},
-  {name:"Friends keep copies",sub:"Friends keep the same copy"}
+  {name:"Pack a block",sub:"A box full of records",d:"d0"},
+  {name:"Magic fingerprint",sub:"Each record gets a fingerprint",d:"d1"},
+  {name:"Link the chain",sub:"Blocks join like a chain",d:"d2"},
+  {name:"Mining race",sub:"Find the magic number",d:"dm"},
+  {name:"Catch Sneaky Fox",sub:"Find what the fox changed",d:"d3"},
+  {name:"Friends keep copies",sub:"Friends keep the same copy",d:"d4"},
+  {name:"Champion quiz",sub:"Show what you learned",d:"dc"}
 ];
-var done=[false,false,false,false,false],justDone=-1,cur=0,L={};
-try{var saved=JSON.parse(localStorage.getItem("chainAdv")||"null");if(saved&&saved.length===5)done=saved}catch(e){}
-function save(){try{localStorage.setItem("chainAdv",JSON.stringify(done))}catch(e){}}
-function count(){var c=0;for(var i=0;i<5;i++)if(done[i])c++;return c}
-function nextOpen(){for(var i=0;i<5;i++)if(!done[i])return i;return 4}
+var N=LEVELS.length;
+function blank(){var a=[];for(var i=0;i<N;i++)a.push(false);return a}
+var done=blank(),justDone=-1,cur=0,L={};
+try{var saved=JSON.parse(localStorage.getItem("chainAdv7")||"null");if(saved&&saved.length===N)done=saved}catch(e){}
+function save(){try{localStorage.setItem("chainAdv7",JSON.stringify(done))}catch(e){}}
+function count(){var c=0;for(var i=0;i<N;i++)if(done[i])c++;return c}
+function nextOpen(){for(var i=0;i<N;i++)if(!done[i])return i;return N-1}
 
 // ---------- screens ----------
 function show(id){["home","level","grown"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo(0,0)}
@@ -403,16 +479,16 @@ function chainSvg(on,grow){
   return '<svg class="vchain'+(grow?' chainOn':'')+'" viewBox="0 0 44 84" aria-hidden="true"><g fill="none"><ellipse cx="22" cy="16" rx="10" ry="14" stroke="#2a1d47" stroke-width="10"/><ellipse cx="22" cy="16" rx="10" ry="14" stroke="#e85a9b" stroke-width="5"/><ellipse cx="22" cy="68" rx="10" ry="14" stroke="#2a1d47" stroke-width="10"/><ellipse cx="22" cy="68" rx="10" ry="14" stroke="#e85a9b" stroke-width="5"/><ellipse cx="22" cy="42" rx="6" ry="15" stroke="#2a1d47" stroke-width="10"/><ellipse cx="22" cy="42" rx="6" ry="15" stroke="#f6cf57" stroke-width="5"/></g></svg>';
 }
 function renderMap(){
-  $("score").textContent="★ "+count()+"/5";
+  $("score").textContent="★ "+count()+"/"+N;
   var open=nextOpen(),html="";
-  for(var j=0;j<5;j++){
+  for(var j=0;j<N;j++){
     var st=done[j]?"done":(j===open?"open":"lock");
     var icon=done[j]?"★":(st==="lock"?"🔒":String(j+1));
-    html+='<button type="button" class="isl '+st+'" data-act="lvl" data-v="'+j+'" '+(st==="lock"?'disabled':'')+' aria-label="Island '+(j+1)+': '+LEVELS[j].name+(done[j]?" (done)":st==="lock"?" (locked)":"")+'"><span class="bob float f'+(j+1)+'"><svg viewBox="0 0 200 146" aria-hidden="true"><use href="#base"/><use href="#d'+j+'" transform="translate(-15,-6) scale(1.15)"/></svg><span class="num">'+icon+'</span></span><span class="lbl">'+LEVELS[j].name+'</span><span class="sub">'+LEVELS[j].sub+'</span></button>';
-    if(j<4)html+=chainSvg(done[j],j===justDone);
+    html+='<button type="button" class="isl '+st+'" data-act="lvl" data-v="'+j+'" '+(st==="lock"?'disabled':'')+' aria-label="Island '+(j+1)+': '+LEVELS[j].name+(done[j]?" (done)":st==="lock"?" (locked)":"")+'"><span class="bob float f'+(j+1)+'"><svg viewBox="0 0 200 146" aria-hidden="true"><use href="#base"/><use href="#'+LEVELS[j].d+'" transform="translate(-15,-6) scale(1.15)"/></svg><span class="num">'+icon+'</span></span><span class="lbl">'+LEVELS[j].name+'</span><span class="sub">'+LEVELS[j].sub+'</span></button>';
+    if(j<N-1)html+=chainSvg(done[j],j===justDone);
   }
   $("map").innerHTML=html;
-  $("trophy").innerHTML=count()===5?'<div class="trophy"><h2>You are a Chain Master! ★</h2><p>You built a full chain. You learned: blocks hold records, fingerprints change when data changes, links show changes, and many copies keep everyone honest.</p><p>In real life, people use blockchains to keep shared records, like charity donations, safe from secret changes.</p><p><a class="eval evalLink'+(EVAL_URL?'':' off')+'" href="'+(EVAL_URL||'#')+'"'+(EVAL_URL?' target="_blank" rel="noopener"':'')+'>Rate this website (official form)</a></p></div>':"";
+  $("trophy").innerHTML=count()===N?'<div class="trophy"><h2>You are a Chain Master! ★</h2><p>You built a full chain. You learned: blocks hold records, fingerprints change when data changes, links show changes, and many copies keep everyone honest.</p><p>In real life, people use blockchains to keep shared records, like charity donations, safe from secret changes.</p><p><a class="eval evalLink'+(EVAL_URL?'':' off')+'" href="'+(EVAL_URL||'#')+'"'+(EVAL_URL?' target="_blank" rel="noopener"':'')+'>Rate this website (official form)</a></p></div>':"";
   justDone=-1;
 }
 
@@ -461,8 +537,17 @@ var R={
     return html;
   },
   3:function(){
+    var s=L,rec="Ava gave 5 bikes",f=fp(rec+"|"+s.nonce),ok=f.charAt(0)==="0";
+    var html=head(3,'<b>Goal:</b> be a miner! Try magic numbers until the fingerprint starts with <b>0</b>.');
+    html+='<div class="box '+(ok?'full':'')+'" style="text-align:center"><div class="rec" style="font-size:20px">New block: '+rec+'</div><p style="margin:10px 0 2px">Magic number: <b style="font-size:24px">'+s.nonce+'</b></p><p style="margin:0 0 4px">Fingerprint</p><span class="fp big '+(ok?'':'red')+'">'+f+'</span></div>';
+    html+='<div class="row"><button type="button" class="pink" data-act="mine" '+(ok?'disabled':'')+'>Try next number</button><span style="font-weight:900">Tries: '+s.tries+'</span></div>';
+    html+='<div class="say '+(s.bad?'bad':'')+'" id="say">'+s.say+'</div>';
+    if(ok)html+=winBox('This is called <b>mining</b>. Miners keep guessing numbers until the fingerprint looks special. It takes many tries to find, but anyone can check it in one second. That makes cheating slow and hard.');
+    return html;
+  },
+  4:function(){
     var s=L,recs=RECS.concat(["Sam gave 3 cars"]);recs[1]="Leo gave 9 balls";
-    var html=head(3,'<b>Sneaky Fox</b> changed one block! Look for the <b>broken link</b>, then tap the block that was changed.');
+    var html=head(4,'<b>Sneaky Fox</b> changed one block! Look for the <b>broken link</b>, then tap the block that was changed.');
     html+='<div class="chainv">';
     for(var i=0;i<4;i++){
       var me=fp(recs[i]+"|"+GOOD[i].prev);
@@ -474,30 +559,45 @@ var R={
     if(s.found)html+=winBox('Fox changed Block 2, so its fingerprint changed. Block 3 still remembers the <b>old</b> fingerprint, so the link broke. That is how a blockchain shows a sneaky change.');
     return html;
   },
-  4:function(){
+  5:function(){
     var s=L,last=GOOD[3].me,fake=fp("Leo gave 9 balls|x");
-    var html=head(4,'Four friends each keep a <b>copy</b> of the chain. Tap the copy that is <b>different</b>.');
+    var html=head(5,'Four friends each keep a <b>copy</b> of the chain. Tap the copy that is <b>different</b>.');
     var people=[["Leo",last],["Max",fake],["Mia",last],["Zoe",last]];
     html+='<div class="books">';
     people.forEach(function(p,i){var cls=s.odd&&i===1?'pink':(s.odd?'teal':'');html+='<button type="button" class="book '+cls+'" data-act="copy" data-v="'+i+'" id="cp'+i+'"><span class="nm">'+p[0]+'</span>Last fingerprint<br><span class="fp">'+p[1]+'</span></button>'});
     html+='</div><div class="say '+(s.bad?'bad':'')+'" id="say">'+s.say+'</div>';
-    if(s.odd&&!s.quiz){
-      html+='<div class="goal" style="margin-top:18px"><b>Last question!</b> The chain says “Mia gave 2 books”. Does the chain <b>prove</b> she really gave 2?</div><div class="opts">'+
-        '<button type="button" data-act="quiz" data-v="a">Yes, a blockchain is always true.</button>'+
-        '<button type="button" data-act="quiz" data-v="b">No, it only shows nobody changed it later.</button>'+
-        '<button type="button" data-act="quiz" data-v="c">Yes, because many friends have copies.</button></div>'+
-        '<div class="say '+(s.qbad?'bad':'')+'">'+s.qsay+'</div>';
+    if(s.odd)html+=winBox('Many people keep the same copy, so one changed copy is easy to spot. The other copies agree, so they keep the real chain.');
+    return html;
+  },
+  6:function(){
+    var s=L,q=QUIZ[s.q];
+    var html=head(6,'<b>Final quiz!</b> Answer 3 questions to become a Chain Champion.');
+    if(s.q<QUIZ.length){
+      html+='<p style="font-weight:900">Question '+(s.q+1)+' of '+QUIZ.length+'</p><h3>'+q.q+'</h3><div class="opts">';
+      q.o.forEach(function(o,k){html+='<button type="button" data-act="quiz" data-v="'+k+'">'+o+'</button>'});
+      html+='</div>';
     }
-    if(s.quiz)html+=winBox('Many people keep copies, so one changed copy is easy to spot. But remember: the chain keeps records from being changed <b>later</b>. Someone still has to count the books right at the start!');
+    html+='<div class="say '+(s.bad?'bad':'')+'" id="say">'+s.say+'</div>';
+    if(s.q>=QUIZ.length)html+=winBox('You are a <b>Chain Champion</b>! Remember: a blockchain makes old records hard to change secretly. But it cannot prove a record was right at the start, so people still need to check carefully.');
     return html;
   }
 };
+var QUIZ=[
+  {q:"What happens if someone changes an old block?",o:["Nothing, nobody can tell.","Its fingerprint changes, so the next link breaks.","All the blocks disappear."],a:1,
+   why:["Not quite. Changing a block changes its fingerprint, and the next block notices.","Yes! The new fingerprint does not match what the next block remembers.","Not quite. The blocks stay, but the link after the changed one breaks."]},
+  {q:"Why do many friends keep a copy?",o:["So one changed copy does not match the others.","To use more paper.","So nobody can read it."],a:0,
+   why:["Yes! If one copy is different, the others show it.","Not quite. Copies are there so everyone can compare and spot changes.","Not quite. Everyone can read it. That is how they spot changes."]},
+  {q:"The chain says “Mia gave 2 books”. Does that prove it is true?",o:["Yes, a blockchain is always true.","No, it only shows nobody changed it later.","Yes, because many friends have copies."],a:1,
+   why:["Not quite. If the wrong number was written at the start, the chain keeps the wrong number safe too.","Yes! Someone still has to count right before it is written.","Not quite. If the first number was wrong, every copy has the same mistake."]}
+];
 var START_STATE={
   0:function(){return{packed:[],say:""}},
   1:function(){return{n:2,changed:false,back:false,say:""}},
   2:function(){return{linked:[],say:"",bad:false}},
-  3:function(){return{found:false,say:"",bad:false}},
-  4:function(){return{odd:false,quiz:false,say:"",bad:false,qsay:"",qbad:false}}
+  3:function(){return{nonce:1,tries:0,say:"",bad:false}},
+  4:function(){return{found:false,say:"",bad:false}},
+  5:function(){return{odd:false,say:"",bad:false}},
+  6:function(){return{q:0,say:"",bad:false}}
 };
 function openLevel(i){cur=i;L=START_STATE[i]();show("level");draw()}
 function draw(focusId){
@@ -514,7 +614,7 @@ var KB=[
   {k:["block","box"],a:"A block is like a box of records, for example “Mia gave 2 books”. When it is full it is closed and joined to the chain."},
   {k:["fingerprint","hash","code","sha"],a:"A fingerprint (grown-ups say “hash”) is a short code made from the words in a block. Same words give the same code. Change one letter and the code is totally different."},
   {k:["link","linked","order","before"],a:"Each block writes down the fingerprint of the block before it. That makes a link. If an old block changes, its fingerprint changes and the next link breaks."},
-  {k:["change","cheat","fox","sneaky","hack","trick"],a:"If someone changes an old block, its fingerprint changes. The next block still has the old fingerprint, so the link breaks and everyone can see it."},
+  {k:["change","cheat","fox","sneaky","hack","trick","can’t","can't"],a:"If someone changes an old block, its fingerprint changes. The next block still has the old fingerprint, so the link breaks and everyone can see it."},
   {k:["copy","copies","friends","share","computer","node"],a:"Lots of people keep the same copy of the chain. If one copy is different, the others can see it does not match."},
   {k:["true","prove","proof","lie","wrong"],a:"Good question! A blockchain shows a record was not changed later. It cannot check if the record was right in the first place. Someone still has to count carefully."},
   {k:["bitcoin","money","crypto","coin"],a:"Bitcoin is a kind of digital money that uses a blockchain to keep track of who paid whom. But blockchains can store other records too, like a toy library list."},
@@ -529,8 +629,10 @@ var HINTS=[
   "Tap each yellow card to put it in the box. You need 3 records.",
   "Press “Change 2 → 9” and look at the fingerprint. Then press “Change back to 2”.",
   "Look at the last block's fingerprint. Find the card that says “Before me” with the same code.",
+  "Keep pressing “Try next number” until the fingerprint starts with 0.",
   "Find the red BROKEN link. The block just above it is the one Fox changed.",
-  "Compare the last fingerprints. Three are the same. Tap the one that is different."
+  "Compare the last fingerprints. Three are the same. Tap the one that is different.",
+  "Think about what a blockchain really does: it shows changes made later."
 ];
 var chatOpen=false,greeted=false;
 function addMsg(t,who){var d=document.createElement("div");d.className="m "+who;d.textContent=t;$("msgs").appendChild(d);$("msgs").scrollTop=$("msgs").scrollHeight}
@@ -566,11 +668,12 @@ document.addEventListener("click",function(e){
   else if(a==="lvl"){openLevel(n)}
   else if(a==="map"){show("home");renderMap()}
   else if(a==="grown"){show("grown")}
-  else if(a==="resetAll"){done=[false,false,false,false,false];save();renderMap()}
-  else if(a==="finish"){done[cur]=true;justDone=cur<4?cur:-1;save();show("home");renderMap();var m=$("map").querySelectorAll(".isl")[Math.min(cur+1,4)];if(m)m.scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(a==="resetAll"){done=blank();save();renderMap()}
+  else if(a==="finish"){done[cur]=true;justDone=cur<N-1?cur:-1;save();show("home");renderMap();var m=$("map").querySelectorAll(".isl")[Math.min(cur+1,N-1)];if(m)m.scrollIntoView({behavior:"smooth",block:"center"})}
   else if(a==="chat"){chatOpen?closeChat():openChat()}
   else if(a==="chatClose"){closeChat()}
   else if(a==="chip"){ask(el.textContent)}
+  else if(a==="askChip"){if(!chatOpen)openChat();ask(el.textContent)}
   else if(cur===0&&a==="pack"){L.packed.push(n);L.say=L.packed.length<3?"In it goes! "+(3-L.packed.length)+" more.":"The box is full, so the block closes.";draw();if(L.packed.length===3)showWin()}
   else if(cur===1&&a==="fpChange"){L.n=9;L.changed=true;L.say="Look! One number changed, and the whole fingerprint changed.";draw()}
   else if(cur===1&&a==="fpBack"){L.n=2;L.back=true;L.say="Back to 2, and the fingerprint is the same as before. Same words, same fingerprint!";draw();showWin()}
@@ -579,20 +682,26 @@ document.addEventListener("click",function(e){
     if(GOOD[n].prev===last){L.linked.push(n);L.bad=false;L.say=L.linked.length<3?"Click! The codes match, so it links.":"All linked! Every block points to the one before it.";draw();if(L.linked.length===3)showWin()}
     else{L.bad=true;L.say="Not this one: its “Before me” is "+GOOD[n].prev+", but we need "+last+". Try another!";draw();shake("lb"+n)}
   }
-  else if(cur===3&&a==="fox"){
+  else if(cur===4&&a==="fox"){
     if(L.found)return;
     if(n===1){L.found=true;L.bad=false;L.say="You caught Sneaky Fox! Block 2 now says 9 balls, not 1.";draw();showWin()}
     else if(n===2){L.bad=true;L.say="So close! Block 3 was not changed. Its link is broken because the block above it changed.";draw("fx2");shake("fx2")}
     else{L.bad=true;L.say="This block looks fine. Find the red BROKEN link and look just above it.";draw("fx"+n);shake("fx"+n)}
   }
-  else if(cur===4&&a==="copy"){
+  else if(cur===5&&a==="copy"){
     if(L.odd)return;
-    if(n===1){L.odd=true;L.bad=false;L.say="Yes! Max's copy is different. Sneaky Fox changed it. The other three match, so they keep the real chain.";draw()}
+    if(n===1){L.odd=true;L.bad=false;L.say="Yes! Max's copy is different. Sneaky Fox changed it. The other three match, so they keep the real chain.";draw();showWin()}
     else{L.bad=true;L.say=["Leo","","Mia","Zoe"][n]+"'s copy matches two others. Look for the one that does not match.";draw("cp"+n);shake("cp"+n)}
   }
-  else if(cur===4&&a==="quiz"){
-    if(v==="b"){L.quiz=true;draw();showWin()}
-    else{L.qbad=true;L.qsay=v==="a"?"Not quite. If someone wrote the wrong number at the start, the chain keeps the wrong number safe too. Try again!":"Not quite. Copies stop later changes, but if the first number was wrong, every copy has the same mistake. Try again!";draw()}
+  else if(cur===3&&a==="mine"){
+    L.nonce++;L.tries++;var ok=fp("Ava gave 5 bikes|"+L.nonce).charAt(0)==="0";
+    L.bad=!ok;L.say=ok?"You found it! Number "+L.nonce+" gives a fingerprint starting with 0.":"Not yet. The fingerprint does not start with 0. Try again!";
+    draw();if(ok)showWin();else{var mb=document.querySelector("[data-act=mine]");if(mb)mb.focus()}
+  }
+  else if(cur===6&&a==="quiz"){
+    var Q=QUIZ[L.q],k=Number(v);
+    if(k===Q.a){L.bad=false;L.say=Q.why[k];L.q++;draw();if(L.q>=QUIZ.length)showWin()}
+    else{L.bad=true;L.say=Q.why[k]+" Try again!";draw()}
   }
 });
 

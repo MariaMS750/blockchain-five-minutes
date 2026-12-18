@@ -8,8 +8,10 @@
 <h2>Level 1: Pack a block</h2><p>A block is like a box of records, for example "Mia gave 2 books". When it is full, it is closed and gets a number.</p>
 <h2>Level 2: Magic fingerprint</h2><p>A fingerprint (hash) is a short code made from the words. Same words give the same fingerprint. Change one number, and the fingerprint is totally different. The game uses real SHA-256, shortened to 4 characters.</p>
 <h2>Level 3: Link the chain</h2><p>Each block keeps the fingerprint of the block before it. That makes the chain and locks the blocks in order.</p>
-<h2>Level 4: Catch Sneaky Fox</h2><p>If an old block is changed, its fingerprint changes. The next block still remembers the old fingerprint, so the link breaks and the change is easy to see.</p>
-<h2>Level 5: Friends keep copies</h2><p>Many people keep copies. If one copy is different, the others can see it does not match.</p>
+<h2>Level 4: Mining race</h2><p>Miners keep guessing a number until the block's fingerprint looks special (here: starts with 0). It takes many tries to find but is quick to check, which makes cheating slow and hard.</p>
+<h2>Level 5: Catch Sneaky Fox</h2><p>If an old block is changed, its fingerprint changes. The next block still remembers the old fingerprint, so the link breaks and the change is easy to see.</p>
+<h2>Level 6: Friends keep copies</h2><p>Many people keep copies. If one copy is different, the others can see it does not match.</p>
+<h2>Level 7: Champion quiz</h2><p>Three questions: what happens when an old block changes (the next link breaks), why many copies (a changed copy does not match), and the check below.</p>
 <p><b>Check:</b> does the chain prove Mia really gave 2 books? <b>No.</b> It only shows nobody changed the record later. Someone still has to count right at the start.</p>
 <h2>For grown-ups: community case (made-up toy library)</h2>
 <p><b>Problem:</b> donors and parents want to trust that donation and loan records are not quietly changed. <b>Benefit:</b> shared copies make a secret edit stand out. <b>Limit:</b> it cannot check a number was correct when typed; it adds setup work; records are hard to delete.</p>
