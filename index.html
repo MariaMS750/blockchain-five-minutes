@@ -1,651 +1,516 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blockchain in 5 Minutes</title>
-<meta name="claude:search" content="A bilingual English and Arabic learning website that explains blockchain in about five minutes. Visitors predict, change a donation record in a small linked chain, see fingerprints break, compare copies, and answer a short check. A friendly robot guides them step by step through a food-pantry case.">
+<title>Chain Adventure</title>
+<meta name="claude:search" content="A simple learning game for children about how a blockchain works. Players finish five short levels on a map whose stops are joined by a chain: pack a block, see a fingerprint change, link blocks, catch a sneaky change and compare copies. A small helper robot answers questions. Bright cartoon style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE playful but clear, like a friendly game tutorial
-   IDEA a linked chain of blocks, drawn like a game level: each step unlocks the next
-   PICTURE the live chain of four blocks with links, and a small robot guide
-   COLOUR white ground, deep purple bands, orange and pink accents, sky-blue links; dark text on light, white on purple
-   TYPE Baloo 2 titles, Nunito text, IBM Plex Sans Arabic for Arabic, IBM Plex Mono for fingerprints
-   LAYOUT one column of sections; chain runs across on laptops and stacks on phones */
-:root{
-  --ink:#2b2540;--mute:#5d5672;--bg:#ffffff;--lav:#f3eefc;--purple:#7c5cb0;--deep:#4b3478;
-  --orange:#ffb24d;--pink:#ff7fb0;--sky:#7fd3f2;--broken:#c2185b;--ok:#1d7fb0;
-}
+/* VOICE playful kids' game, short words, big buttons
+   IDEA a board-game map of islands joined by a real chain; each finished level adds a link
+   PICTURE the map path with chain links, and each level's small puzzle
+   COLOUR cream ground, navy ink outlines, pink, yellow and teal pieces, sky blue map
+   TYPE Baloo 2 headings, Nunito text
+   LAYOUT one column; map is a zigzag path, levels open full width with goal, puzzle, feedback */
+:root{--bg:#fdf5e4;--ink:#2a1d47;--mute:#5b4f73;--pink:#e85a9b;--yel:#f6cf57;--teal:#5bbfae;--sky:#9fdcef;--red:#d92b5c;--white:#fff}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-button{-webkit-appearance:none;appearance:none;touch-action:manipulation}
-html{scroll-padding-top:70px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
-html[data-lang=ar] body{font-family:"IBM Plex Sans Arabic",Nunito,system-ui,sans-serif}
-html[data-lang=en] .ar{display:none!important}
-html[dir=rtl] .bot{right:auto;left:14px}
-html[dir=rtl] .sky .s1{left:auto;right:2%}
-html[dir=rtl] .sky .s3{left:auto;right:3.5%}
-html[dir=rtl] .sky .s2{right:auto;left:2.5%}
-html[dir=rtl] .sky .s4{right:auto;left:22%}
-html[data-lang=ar] .en{display:none!important}
-h1,h2,h3{font-family:Baloo 2,Nunito,system-ui,sans-serif;line-height:1.1;margin:0 0 .45em;text-wrap:balance}
-html[data-lang=ar] h1,html[data-lang=ar] h2,html[data-lang=ar] h3{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:700}
-h1{font-size:clamp(34px,6vw,54px);font-weight:800}
-h2{font-size:clamp(26px,4vw,38px);font-weight:800}
-h3{font-size:20px;font-weight:800}
-p{margin:0 0 .9em;max-width:66ch}
-a{color:var(--deep)}
-button{font:inherit;font-weight:800;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--purple);background:#fff;color:var(--deep)}
-button:hover{background:var(--lav)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-button.solid{background:var(--orange);border-color:var(--orange);color:#2b2540}
-button.solid:hover{background:#ffc070}
-button.purp{background:var(--purple);border-color:var(--purple);color:#fff}
-button[disabled]{opacity:.45;cursor:not-allowed}
-button[aria-pressed=true]{background:var(--lav);border-color:var(--purple);box-shadow:inset 0 0 0 2px var(--purple)}
-.band{padding:clamp(30px,4vw,60px) max(5vw,16px)}
-.wrap{max-width:1120px;margin-inline:auto}
-.purple{background:var(--purple);color:#fff}
-.purple h1,.purple h2,.purple h3{color:#fff}
-.lavbg{background:var(--lav)}
-.note{font-size:15px;color:var(--mute);border-inline-start:4px solid var(--pink);padding-inline-start:12px;max-width:70ch}
-.purple .note{color:#f1eaff;border-color:var(--orange)}
-.fb{margin-top:14px;padding:14px 16px;border-radius:16px;background:#fff;border:3px solid var(--sky);max-width:70ch}
-.fb.bad{border-color:var(--pink)}
-.fb:empty{display:none}
-.fb strong{display:block;margin-bottom:4px;font-family:Baloo 2,Nunito,sans-serif;font-size:19px}
-html[data-lang=ar] .fb strong{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:18px}
-.opts{display:grid;gap:10px;max-width:70ch}
-.opts button{text-align:start;border-radius:14px;padding:10px 14px;line-height:1.35}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.label{font-size:15px;color:var(--mute)}
-.fp,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:14px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.pulse{animation:pulse 1.2s ease 2}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--orange)}50%{box-shadow:0 0 0 12px rgba(255,178,77,0)}}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+h2{font-size:clamp(28px,5vw,38px);font-weight:800}
+h3{font-size:22px;font-weight:800}
+p{margin:0 0 .8em}
+button{font:inherit;font-weight:900;cursor:pointer;min-height:48px;padding:10px 20px;border-radius:999px;border:4px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:0 5px 0 var(--ink);-webkit-appearance:none;appearance:none;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 0 var(--ink)}
+.pink{background:var(--pink);color:#fff}
+.yel{background:var(--yel)}
+.teal{background:var(--teal)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--lav)}
-.top .wrap{display:flex;align-items:center;gap:10px;padding:8px max(4vw,12px);max-width:none}
-.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-.nav a{flex:none;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;padding:10px 10px;border-radius:999px;white-space:nowrap}
-.nav a:hover{background:var(--lav);color:var(--deep)}
-#lang{flex:none;min-width:84px;min-height:44px;background:var(--orange);border-color:var(--orange);color:#2b2540}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:4px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;flex:1}
+.logo i{display:inline-block;width:18px;height:18px;border-radius:50%;border:4px solid var(--ink)}
+.logo b{color:var(--pink)}
+.score{border:4px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:900;background:#fff;white-space:nowrap}
 </style>
 <header class="top">
   <div class="wrap">
-    <nav class="nav" aria-label="Sections">
-      <a href="#start"><span class="en">Start</span><span class="ar">البداية</span></a>
-      <a href="#parts"><span class="en">Parts</span><span class="ar">المكوّنات</span></a>
-      <a href="#try"><span class="en">Try it</span><span class="ar">جرّب</span></a>
-      <a href="#check"><span class="en">Check</span><span class="ar">اختبر نفسك</span></a>
-      <a href="#case"><span class="en">Case</span><span class="ar">الحالة</span></a>
-      <a href="#finish"><span class="en">Finish</span><span class="ar">الختام</span></a>
-    </nav>
-    <button id="lang" type="button" data-act="lang" aria-label="Switch language / تبديل اللغة"><span class="en">عربي</span><span class="ar">English</span></button>
+    <div class="logo"><i style="background:var(--pink)"></i><i style="background:var(--yel);margin-left:-12px"></i><i style="background:var(--teal);margin-left:-12px"></i><span>Chain <b>Adventure</b></span></div>
+    <div class="score" id="score" aria-live="polite">★ 0/5</div>
   </div>
 </header>
 
 <main>
-
 <style>
-.hwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tag{background:#fff;color:var(--deep);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
-.q{font-family:Baloo 2,Nunito,sans-serif;font-size:clamp(20px,2.6vw,25px);color:#fff;font-weight:700;margin-bottom:12px}
-html[data-lang=ar] .q{font-family:"IBM Plex Sans Arabic",sans-serif}
-.mini{display:grid;gap:0;background:#fff;border-radius:24px;padding:18px;color:var(--ink)}
-.mb{background:var(--lav);border:3px solid var(--purple);border-radius:16px;padding:12px 14px}
-.mb b{font-family:Baloo 2,Nunito,sans-serif;font-size:17px}
-html[data-lang=ar] .mb b{font-family:"IBM Plex Sans Arabic",sans-serif}
-.mb .fp{display:block;margin-top:4px}
-.mlink{height:30px;display:flex;align-items:center;gap:8px;padding-inline-start:26px;color:var(--ok);font-weight:800;font-size:14px}
-.mlink i{font-style:normal;font-family:"IBM Plex Mono",monospace;direction:ltr}
-@media(max-width:760px){.hwrap{grid-template-columns:1fr}}
-
-.sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.sky svg{position:absolute}
-.sky .st{width:clamp(14px,2vw,22px);height:clamp(14px,2vw,22px);opacity:0;animation:pop 1.6s ease-out both}
-.sky .s1{top:14%;left:2%;animation-delay:.1s}
-.sky .s2{top:44%;right:2.5%;animation-delay:.35s}
-.sky .s3{bottom:12%;left:3.5%;animation-delay:.6s}
-.sky .s4{top:6%;right:22%;width:10px;height:10px;animation-delay:.8s}
-@keyframes pop{0%{opacity:0;transform:translateY(14px) scale(.3) rotate(-30deg)}70%{opacity:1;transform:translateY(-3px) scale(1.12)}100%{opacity:.95;transform:none}}
-#start .wrap{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){.sky .st{animation:none;opacity:.95}}
-@media(max-width:760px){.sky .s2,.sky .s3{display:none}}
-
+.hero{background:var(--sky);border-bottom:4px solid var(--ink);padding:28px 0 32px;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.hero p{font-size:20px;max-width:34ch}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.85}
+.c1{width:120px;height:40px;top:22px;right:6%}
+.c2{width:80px;height:28px;top:110px;right:24%}
+.c3{width:140px;height:44px;bottom:18px;right:-30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.map{position:relative;padding:28px 0 20px}
+.stop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;margin:0 auto;max-width:360px}
+.node{flex:none;width:92px;height:92px;border-radius:50%;border:5px solid var(--ink);background:#e8e1d4;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:34px;box-shadow:0 6px 0 var(--ink);padding:0}
+.node.open{background:var(--yel);animation:bob 1.6s ease-in-out infinite}
+.node.done{background:var(--teal);color:#fff}
+.node.lock{color:#9c92ad}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.stop .t b{display:block;font-family:"Baloo 2",sans-serif;font-size:21px;line-height:1.1}
+.stop .t span{font-size:15px;color:var(--mute)}
+.links{display:flex;flex-direction:column;align-items:center;margin:0 auto;padding:6px 0}
+.lnk{width:26px;height:38px;border:6px solid #cfc6b8;border-radius:14px;margin:-6px 0}
+.lnk:nth-child(even){width:14px;height:34px;border-width:5px}
+.links.on .lnk{border-color:var(--ink)}
+.links.on .lnk:nth-child(odd){border-color:var(--pink)}
+.links.on .lnk:nth-child(even){border-color:var(--yel);box-shadow:0 0 0 2px var(--ink)}
+.links.grow .lnk{animation:pop .5s ease-out both}
+.links.grow .lnk:nth-child(2){animation-delay:.15s}.links.grow .lnk:nth-child(3){animation-delay:.3s}.links.grow .lnk:nth-child(4){animation-delay:.45s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.trophy{margin:16px 0 0;background:var(--yel);border:4px solid var(--ink);border-radius:24px;padding:18px;box-shadow:0 6px 0 var(--ink)}
+.mapfoot{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 40px}
 </style>
-<section class="band purple" id="start" aria-labelledby="h-start" style="position:relative;overflow:hidden"><div class="sky" aria-hidden="true"><svg class="st s1" viewBox="0 0 24 24"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#ffb24d"/></svg><svg class="st s2" viewBox="0 0 24 24"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#ffb24d"/></svg><svg class="st s3" viewBox="0 0 24 24"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#ffb24d"/></svg><svg class="st s4" viewBox="0 0 24 24"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#ffb24d"/></svg></div>
-  <div class="wrap hwrap">
-    <div>
-      <div class="meta">
-        <span class="tag"><span class="en">5 minutes</span><span class="ar">٥ دقائق</span></span>
-        <span class="tag"><span class="en">Team</span><span class="ar">الفريق</span> <span class="mono" id="teamId">T-00</span></span>
-        <span class="tag"><span class="en">No sound needed</span><span class="ar">بدون صوت</span></span>
-      </div>
-      <h1 id="h-start"><span class="en">Blockchain: can you tell if a record was changed?</span><span class="ar">البلوك تشين: هل تقدر تعرف إذا تغيّر السجل؟</span></h1>
-      <p class="q"><span class="en">If someone secretly edits an old record, how would anyone know?</span><span class="ar">إذا عدّل أحد سجلاً قديماً بصمت، كيف سيعرف الناس؟</span></p>
-      <p class="en">A blockchain is a list of records kept in linked blocks. Each block stores a fingerprint of the block before it. Change one old block, and the links break.</p>
-      <p class="ar">البلوك تشين قائمة سجلات محفوظة في كتل مترابطة. كل كتلة تحفظ بصمة الكتلة اللي قبلها. إذا غيّرت كتلة قديمة، تنكسر الروابط.</p>
-      <p class="note en">Fictional example: a food pantry. All names and numbers are made up.</p>
-      <p class="note ar">مثال خيالي: بنك طعام. كل الأسماء والأرقام وهمية.</p>
-      <div class="ctl">
-        <button class="solid" type="button" data-act="tour"><span class="en">Start the guided tour</span><span class="ar">ابدأ الجولة الإرشادية</span></button>
+<section id="home">
+  <div class="hero">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+    <div class="wrap">
+      <h1>How does a blockchain work?</h1>
+      <p>Play 5 tiny levels. Each one adds a new link to your chain!</p>
+      <div class="btns">
+        <button class="pink" type="button" data-act="play">▶ Play</button>
+        <button class="yel" type="button" data-act="chat">Ask Blip</button>
       </div>
     </div>
-    <div class="mini" role="img" aria-label="Three linked blocks / ثلاث كتل مترابطة">
-      <div class="mb"><b><span class="en">Block 1</span><span class="ar">الكتلة ١</span></b><div><span class="en">Received 25 baskets</span><span class="ar">استلام ٢٥ سلة</span></div><span class="fp" data-h="0"></span></div>
-      <div class="mlink">↓ <span class="en">stores</span><span class="ar">تحفظ</span> <i data-h="0s"></i></div>
-      <div class="mb"><b><span class="en">Block 2</span><span class="ar">الكتلة ٢</span></b><div><span class="en">Received 40 baskets</span><span class="ar">استلام ٤٠ سلة</span></div><span class="fp" data-h="1"></span></div>
-      <div class="mlink">↓ <span class="en">stores</span><span class="ar">تحفظ</span> <i data-h="1s"></i></div>
-      <div class="mb"><b><span class="en">Block 3</span><span class="ar">الكتلة ٣</span></b><div><span class="en">Delivered 30 baskets</span><span class="ar">تسليم ٣٠ سلة</span></div><span class="fp" data-h="2"></span></div>
+  </div>
+  <div class="wrap">
+    <div class="map" id="map" aria-label="Level map"></div>
+    <div id="trophy"></div>
+    <div class="mapfoot">
+      <button type="button" data-act="grown">For grown-ups</button>
+      <button type="button" data-act="resetAll">Start over</button>
     </div>
   </div>
 </section>
 
 <style>
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
-.card{background:#fff;border:3px solid var(--purple);border-radius:22px;padding:20px;box-shadow:0 6px 0 var(--lav)}
-.card:nth-child(2){border-color:var(--orange)}
-.card:nth-child(3){border-color:var(--pink)}
-.card p{margin:0;font-size:16px}
-.badge{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-family:Baloo 2,sans-serif;font-weight:800;font-size:24px;color:#fff;background:var(--purple);margin-bottom:10px}
-.card:nth-child(2) .badge{background:var(--orange);color:var(--ink)}
-.card:nth-child(3) .badge{background:var(--pink);color:var(--ink)}
-@media(max-width:820px){.cards{grid-template-columns:1fr}}
+.level{padding:20px 0 120px}
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.lhead .back{min-height:44px;padding:6px 14px;font-size:16px}
+.goal{background:#fff;border:4px solid var(--ink);border-radius:22px;padding:14px 16px;margin-bottom:16px;box-shadow:0 5px 0 var(--ink)}
+.goal b{color:var(--pink)}
+.say{margin-top:16px;border:4px solid var(--teal);background:#eaf8f5;border-radius:20px;padding:12px 16px;font-weight:700}
+.say.bad{border-color:var(--red);background:#fde8ee}
+.say:empty{display:none}
+.card{display:block;width:100%;text-align:left;border-radius:20px;padding:12px 16px;margin:0 0 12px;line-height:1.3}
+.box{border:5px dashed var(--ink);border-radius:26px;padding:16px;min-height:150px;background:#fff8}
+.box.full{border-style:solid;background:var(--yel)}
+.box h3{margin-bottom:8px}
+.rec{background:var(--white);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;margin:6px 0;font-weight:700}
+.fp{font-family:ui-monospace,Menlo,monospace;font-weight:900;background:var(--ink);color:var(--yel);border-radius:10px;padding:2px 10px;letter-spacing:.06em;white-space:nowrap}
+.fp.red{background:var(--red);color:#fff}
+.big{font-size:clamp(26px,7vw,40px);padding:6px 16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+.blk{border:4px solid var(--ink);border-radius:20px;background:#fff;padding:12px 14px;box-shadow:0 5px 0 var(--ink);text-align:left;width:100%;margin:0;line-height:1.35}
+.blk small{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.blk.on{background:var(--teal);color:#fff}
+.blk.on small{color:#eafffb}
+.blk.bad{background:#fde8ee}
+.blk.start{background:var(--yel)}
+.chainv{display:grid;gap:0}
+.jn{height:34px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;gap:8px}
+.jn i{display:inline-block;width:16px;height:30px;border:5px solid var(--ink);border-radius:10px}
+.jn.broken{color:var(--red)}
+.jn.broken i{border-color:var(--red);border-style:dashed}
+.pile{display:grid;gap:12px;margin-top:16px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.book{border-radius:20px;padding:14px;text-align:center;line-height:1.3}
+.book .nm{display:block;font-family:"Baloo 2",sans-serif;font-size:22px}
+.win{background:var(--yel);border:5px solid var(--ink);border-radius:26px;padding:20px;margin-top:20px;box-shadow:0 7px 0 var(--ink);animation:pop .5s ease-out both}
+.win h2{margin-bottom:6px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opts button{text-align:left;border-radius:18px;line-height:1.3}
+.sample{font-size:14px;color:var(--mute);margin-top:12px}
+@media(min-width:640px){.books{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
-<section class="band lavbg" id="parts" aria-labelledby="h-parts">
-  <div class="wrap">
-    <h2 id="h-parts"><span class="en">3 simple parts</span><span class="ar">٣ مكوّنات بسيطة</span></h2>
-    <div class="cards">
-      <div class="card">
-        <div class="badge">1</div>
-        <h3><span class="en">Fingerprint (hash)</span><span class="ar">البصمة (الهاش)</span></h3>
-        <p class="en">Same data gives the same fingerprint. Change one letter, and the fingerprint changes.</p>
-        <p class="ar">نفس البيانات تعطي نفس البصمة. غيّر حرفاً واحداً، وتتغيّر البصمة.</p>
-      </div>
-      <div class="card">
-        <div class="badge">2</div>
-        <h3><span class="en">Linked blocks</span><span class="ar">كتل مترابطة</span></h3>
-        <p class="en">Each block stores the fingerprint of the block before it.</p>
-        <p class="ar">كل كتلة تحفظ بصمة الكتلة اللي قبلها.</p>
-      </div>
-      <div class="card">
-        <div class="badge">3</div>
-        <h3><span class="en">Shared copies</span><span class="ar">نسخ مشتركة</span></h3>
-        <p class="en">Many people keep copies. They must agree on new blocks.</p>
-        <p class="ar">أشخاص كثيرون يحتفظون بنسخ. ويجب أن يتفقوا على الكتل الجديدة.</p>
-      </div>
-    </div>
-  </div>
+<section id="level" class="hide">
+  <div class="wrap level" id="stage"></div>
 </section>
 
 <style>
-.chain{display:flex;align-items:stretch;margin:22px 0 8px;overflow-x:auto;padding:6px 4px 14px}
-.blk{flex:1 1 0;min-width:186px;background:#fff;border:4px solid var(--purple);border-radius:22px;padding:14px;box-shadow:0 6px 0 var(--lav)}
-.blk.changed{border-color:var(--pink)}
-.blk h3{font-size:18px;margin:0 0 4px}
-.blk .r{font-size:15px;min-height:46px}
-.blk .row{font-size:13px;margin-top:8px;color:var(--mute)}
-.blk .fp{display:block;background:var(--lav);border-radius:8px;padding:3px 8px;margin-top:2px;font-weight:500;color:var(--ink)}
-.blk .fp.bad{background:#ffe0ee;color:var(--broken)}
-.stp{display:flex;align-items:center;gap:8px;margin-top:8px}
-.stp button{min-width:44px;min-height:44px;padding:0;font-size:22px;line-height:1;border-radius:14px}
-.stp output{font-family:Baloo 2,sans-serif;font-weight:800;font-size:22px;min-width:2.2ch;text-align:center}
-.lk{flex:0 0 78px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:800;text-align:center;color:var(--ok)}
-.lk svg{width:44px;height:24px}
-.lk.broken{color:var(--broken)}
-:root[dir=rtl] .lk svg{transform:scaleX(-1)}
-.copies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.cp{background:#fff;border:3px solid var(--sky);border-radius:16px;padding:10px 12px;font-size:15px;font-weight:700}
-.cp.odd{border-color:var(--pink)}
-.cp .fp{display:block;font-size:14px;margin:2px 0}
-@media(max-width:760px){.chain{flex-direction:column;overflow:visible}.blk{min-width:0}.lk{flex:0 0 52px;flex-direction:row;gap:8px}.lk svg{transform:rotate(90deg)}:root[dir=rtl] .lk svg{transform:rotate(90deg)}.copies{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grown{padding:20px 0 120px}
+.grown h2{margin-top:10px}
+.gcard{background:#fff;border:4px solid var(--ink);border-radius:22px;padding:14px 16px;margin:12px 0;box-shadow:0 5px 0 var(--ink)}
+.gcard h3{font-size:19px;margin-bottom:4px}
+.gcard p,.gcard li{font-size:16px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.roles .gcard{margin:0}
+.eval{display:inline-block;background:var(--pink);color:#fff;border:4px solid var(--ink);border-radius:999px;padding:12px 22px;font-weight:900;text-decoration:none;box-shadow:0 5px 0 var(--ink)}
+.eval.off{background:#e8e1d4;color:var(--mute)}
+.gcard a{color:var(--ink)}
+@media(max-width:560px){.roles{grid-template-columns:1fr}}
 </style>
-<section class="band" id="try" aria-labelledby="h-try">
-  <div class="wrap">
-    <h2 id="h-try"><span class="en">Try it: change a record</span><span class="ar">جرّب: غيّر سجلاً</span></h2>
-    <p class="en">Block 2 says <b>40 baskets</b> were received.</p>
-    <p class="ar">الكتلة ٢ تقول إنه تم <b>استلام ٤٠ سلة</b>.</p>
+<section id="grown" class="hide">
+  <div class="wrap grown">
+    <button type="button" data-act="map" style="min-height:44px;padding:6px 14px;font-size:16px">← Map</button>
+    <h2>For grown-ups</h2>
+    <p>This game teaches one idea: a blockchain makes it easy to notice when an old record is changed. It does <b>not</b> prove a record was true when it was written.</p>
 
-    <h3><span class="en">1. Predict: what happens if you change Block 2?</span><span class="ar">١. توقّع: ماذا يحدث إذا غيّرت الكتلة ٢؟</span></h3>
-    <div class="opts" role="group" aria-label="Prediction">
-      <button type="button" data-act="pred" data-v="a"><span class="en">A. Only the number changes.</span><span class="ar">أ. يتغيّر الرقم فقط.</span></button>
-      <button type="button" data-act="pred" data-v="b"><span class="en">B. Block 2's fingerprint changes, so its link breaks.</span><span class="ar">ب. تتغيّر بصمة الكتلة ٢، فينكسر رابطها.</span></button>
-      <button type="button" data-act="pred" data-v="c"><span class="en">C. Every block changes too.</span><span class="ar">ج. تتغيّر كل الكتل أيضاً.</span></button>
-    </div>
-    <p class="label" id="predHint"><span class="en">Pick one, then use − and + on Block 2.</span><span class="ar">اختر إجابة، ثم استخدم − و + على الكتلة ٢.</span></p>
-
-    <div class="chain" id="chain" aria-label="Your copy of the chain"></div>
-
-    <div class="ctl">
-      <button type="button" class="solid" id="repair" data-act="repair" disabled><span class="en">2. Hide the change</span><span class="ar">٢. أخفِ التغيير</span></button>
-      <button type="button" id="compare" data-act="compare" disabled><span class="en">3. Compare copies</span><span class="ar">٣. قارن النسخ</span></button>
-      <button type="button" data-act="reset"><span class="en">Reset</span><span class="ar">إعادة الضبط</span></button>
-    </div>
-    <div class="copies" id="copies" hidden></div>
-    <div class="fb" id="tryFb" role="status" aria-live="polite"></div>
-    <p class="note" style="margin-top:16px"><span class="en">Simple model. Fingerprints are real SHA-256 values, shown with 8 characters. Real blockchains also use signatures and agreed rules, shown here only as “copies do not match”.</span><span class="ar">نموذج مبسّط. البصمات قيم SHA-256 حقيقية، معروضة بـ ٨ رموز. السلاسل الحقيقية تستخدم أيضاً توقيعات وقواعد متفق عليها، وهنا نعرضها فقط بعبارة “النسخ لا تتطابق”.</span></p>
-  </div>
-</section>
-
-<section class="band lavbg" id="check" aria-labelledby="h-check">
-  <div class="wrap">
-    <h2 id="h-check"><span class="en">Quick check</span><span class="ar">اختبر نفسك</span></h2>
-    <p><b class="en">The chain says “40 baskets received.” Does that prove 40 really arrived?</b><b class="ar">السلسلة تقول “استلام ٤٠ سلة”. هل هذا يثبت أن ٤٠ سلة وصلت فعلاً؟</b></p>
-    <div class="opts" role="group" aria-label="Quick check">
-      <button type="button" data-act="qa" data-v="a"><span class="en">Yes. Blockchain makes records true.</span><span class="ar">نعم. البلوك تشين يجعل السجلات صحيحة.</span></button>
-      <button type="button" data-act="qa" data-v="b"><span class="en">No. It only shows the record was not changed later.</span><span class="ar">لا. يُظهر فقط أن السجل لم يتغيّر لاحقاً.</span></button>
-      <button type="button" data-act="qa" data-v="c"><span class="en">Yes, if many people hold copies.</span><span class="ar">نعم، إذا كان عند كثيرين نسخ.</span></button>
-    </div>
-    <div class="fb" id="qFb" role="status" aria-live="polite"></div>
-    <div class="ctl"><button type="button" id="qRetry" data-act="qretry" hidden><span class="en">Try again</span><span class="ar">حاول مرة ثانية</span></button></div>
-  </div>
-</section>
-
-<style>
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.bl{background:#fff;border-radius:22px;padding:18px;border:3px solid var(--sky)}
-.bl.neg{border-color:var(--pink)}
-.bl p{font-size:16px}
-.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
-.role{background:#fff;border:3px solid var(--purple);border-radius:20px;padding:16px}
-.role .who{font-weight:800;color:var(--deep);font-size:15px;margin-bottom:6px}
-.role p{font-size:15px;margin:0}
-.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.sg div{background:#fff;border-radius:20px;padding:16px;border-top:8px solid var(--pink)}
-.sg div+div{border-color:var(--orange)}
-.sg div+div+div{border-color:var(--purple)}
-.sg p{font-size:16px;margin:0}
-@media(max-width:900px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.two,.roles,.sg{grid-template-columns:1fr}}
-</style>
-<section class="band" id="case" aria-labelledby="h-case">
-  <div class="wrap">
-    <h2 id="h-case"><span class="en">Community case: a food pantry</span><span class="ar">حالة مجتمعية: بنك طعام</span></h2>
-    <p class="note"><span class="en">Fictional scenario for learning. Not a real charity or approval.</span><span class="ar">سيناريو خيالي للتعلّم. ليس جمعية حقيقية ولا موافقة رسمية.</span></p>
-    <p class="en"><b>Problem:</b> donors want proof that donations are recorded honestly. Families need help without being exposed.</p>
-    <p class="ar"><b>المشكلة:</b> المتبرعون يريدون دليلاً على أن التبرعات مسجّلة بأمانة. والعائلات تحتاج المساعدة دون أن تُكشف.</p>
-    <div class="two">
-      <div class="bl"><h3><span class="en">Benefit</span><span class="ar">الفائدة</span></h3><p class="en">Donors can check that old batch records were not secretly changed.</p><p class="ar">المتبرعون يقدرون يتأكدون أن سجلات الدفعات القديمة لم تتغيّر بصمت.</p></div>
-      <div class="bl neg"><h3><span class="en">Limit</span><span class="ar">الحد</span></h3><p class="en">It cannot prove a typed number was correct. Deleting records is very hard, so personal data is risky.</p><p class="ar">لا يثبت أن الرقم المكتوب كان صحيحاً. وحذف السجلات صعب جداً، فالبيانات الشخصية خطرة.</p></div>
+    <div class="gcard">
+      <h3>Community case: a toy library (made-up example)</h3>
+      <p><b>Problem:</b> a neighbourhood toy library gets toys from donors. Donors and parents want to trust that the records of donations and loans are not quietly changed.</p>
+      <p><b>Benefit:</b> several helpers keep copies of a shared record, so a secret edit to an old entry would stand out.</p>
+      <p><b>Limit:</b> it cannot check that a number was correct when typed, and it adds setup work. Records are also very hard to delete.</p>
     </div>
 
-    <h3 style="margin-top:26px"><span class="en">Your choice: which record goes on the chain?</span><span class="ar">قرارك: أي سجل يُضاف إلى السلسلة؟</span></h3>
-    <div class="opts" role="group" aria-label="Record choice">
-      <button type="button" data-act="rec" data-v="a"><span class="en">A. “Batch 12: 30 baskets delivered to District 4.”</span><span class="ar">أ. “الدفعة ١٢: تسليم ٣٠ سلة إلى الحيّ ٤.”</span></button>
-      <button type="button" data-act="rec" data-v="b"><span class="en">B. “Family name, ID number, address, 1 basket.”</span><span class="ar">ب. “اسم العائلة، رقم الهوية، العنوان، سلة واحدة.”</span></button>
-    </div>
-    <div class="fb" id="rFb" role="status" aria-live="polite"></div>
-
-    <h3 style="margin-top:26px"><span class="en">Who is responsible? (roles in this scenario)</span><span class="ar">من المسؤول؟ (أدوار ضمن السيناريو)</span></h3>
+    <h3>Who is responsible? (proposed roles)</h3>
     <div class="roles">
-      <div class="role"><h3><span class="en">Planning</span><span class="ar">التخطيط</span></h3><div class="who"><span class="en">Steering committee</span><span class="ar">اللجنة التوجيهية</span></div><p class="en">Sets the goal and what data is allowed.</p><p class="ar">تحدد الهدف والبيانات المسموحة.</p></div>
-      <div class="role"><h3><span class="en">Implementation</span><span class="ar">التنفيذ</span></h3><div class="who"><span class="en">Volunteer tech team</span><span class="ar">فريق المتطوعين التقني</span></div><p class="en">Builds and tests the chain before launch.</p><p class="ar">يبني السلسلة ويختبرها قبل الإطلاق.</p></div>
-      <div class="role"><h3><span class="en">Management</span><span class="ar">الإدارة</span></h3><div class="who"><span class="en">Operations coordinator</span><span class="ar">منسّق العمليات</span></div><p class="en">Enters batches after a second person checks the count.</p><p class="ar">يُدخل الدفعات بعد أن يتحقق شخص ثانٍ من العدد.</p></div>
-      <div class="role"><h3><span class="en">Governance</span><span class="ar">الحوكمة</span></h3><div class="who"><span class="en">Chair + privacy adviser</span><span class="ar">الرئيس + مستشار الخصوصية</span></div><p class="en">Sets the rules and is accountable for the safeguard.</p><p class="ar">يضع القواعد ويتحمل مسؤولية الضمانة.</p></div>
+      <div class="gcard"><h3>Planning</h3><p>Library committee: decides the goal and what data may be recorded.</p></div>
+      <div class="gcard"><h3>Implementation</h3><p>Volunteer tech team: builds and tests the shared record.</p></div>
+      <div class="gcard"><h3>Management</h3><p>Library coordinator: adds entries after a second person checks each count.</p></div>
+      <div class="gcard"><h3>Governance</h3><p>Committee chair: sets the rules and answers for the safeguard.</p></div>
     </div>
 
-    <div class="sg">
-      <div><h3><span class="en">Concern</span><span class="ar">القلق</span></h3><p class="en">Permanent records could expose families who get food.</p><p class="ar">السجلات الدائمة قد تكشف العائلات التي تستلم الطعام.</p></div>
-      <div><h3><span class="en">Safeguard</span><span class="ar">الضمانة</span></h3><p class="en">No personal data on the chain. Only batch totals and districts.</p><p class="ar">لا بيانات شخصية على السلسلة. فقط مجاميع الدفعات والأحياء.</p></div>
-      <div><h3><span class="en">Owner</span><span class="ar">المسؤول</span></h3><p class="en">The committee chair is accountable for this rule.</p><p class="ar">رئيس اللجنة مسؤول عن هذه القاعدة.</p></div>
+    <div class="gcard">
+      <h3>Concern, safeguard and owner</h3>
+      <p><b>Concern:</b> children's names on a permanent shared record could expose them.</p>
+      <p><b>Safeguard:</b> no personal data on the chain, only toy counts. Names stay in a separate, protected list that can be edited or deleted.</p>
+      <p><b>Owner:</b> the committee chair.</p>
     </div>
-  </div>
-</section>
 
-<style>
-.eval{display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;border-radius:999px;background:var(--orange);color:var(--ink);font-weight:900;text-decoration:none;font-size:18px;border:3px solid var(--ink)}
-.eval.off{background:#e2dcee;color:var(--mute);border-color:#c8bedb}
-details{margin-top:12px;max-width:80ch;background:#fff;border-radius:16px;padding:6px 16px;color:var(--ink)}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800}
-.src li{margin-bottom:8px;font-size:15px}
-footer{padding:20px max(5vw,16px) 110px;font-size:15px;color:var(--mute);border-top:3px solid var(--lav);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
-footer a{color:var(--deep);font-weight:800}
-</style>
-<section class="band purple" id="finish" aria-labelledby="h-finish">
-  <div class="wrap">
-    <h2 id="h-finish"><span class="en">Remember</span><span class="ar">تذكّر</span></h2>
-    <p class="en" style="font-size:clamp(19px,2.4vw,23px);font-weight:700">A blockchain makes old records hard to change without anyone noticing. It does not prove a record is true, and personal data should stay off it.</p>
-    <p class="ar" style="font-size:clamp(19px,2.4vw,23px);font-weight:700">البلوك تشين يجعل تغيير السجلات القديمة صعباً دون أن ينتبه أحد. لكنه لا يثبت أن السجل صحيح، ولا يجب أن تُحفظ عليه البيانات الشخصية.</p>
-    <p><a class="eval off" id="evalBtn" href="#" data-act="eval"><span class="en">Rate this website (official form)</span><span class="ar">قيّم هذا الموقع (النموذج الرسمي)</span></a></p>
-    <p style="font-size:15px"><span class="en">One response per visitor for the whole project.</span><span class="ar">استجابة واحدة لكل زائر للمشروع كله.</span></p>
-
-    <details>
-      <summary><span class="en">Sources</span><span class="ar">المصادر</span></summary>
-      <ol class="src">
+    <div class="gcard">
+      <h3>Sources</h3>
+      <ol>
         <li>Yaga, D., Mell, P., Roby, N. &amp; Scarfone, K. (2018). <i>Blockchain Technology Overview</i>, NIST IR 8202. <a href="https://doi.org/10.6028/NIST.IR.8202">doi.org/10.6028/NIST.IR.8202</a></li>
         <li>NIST (2015). <i>Secure Hash Standard</i>, FIPS 180-4. <a href="https://doi.org/10.6028/NIST.FIPS.180-4">doi.org/10.6028/NIST.FIPS.180-4</a></li>
-        <li>European Data Protection Board (2025). <i>Guidelines 02/2025 on processing of personal data through blockchain technologies</i>. <a href="https://www.edpb.europa.eu/documents/guideline/guidelines-022025-on-processing-of-personal-data-through-blockchain_en">edpb.europa.eu</a></li>
-        <li>World Food Programme. <i>Building Blocks</i>. <a href="https://www.wfp.org/building-blocks">wfp.org/building-blocks</a></li>
+        <li>European Data Protection Board (2025). <i>Guidelines 02/2025 on personal data and blockchain</i>. <a href="https://www.edpb.europa.eu">edpb.europa.eu</a></li>
+        <li>Nakamoto, S. (2008). <i>Bitcoin: A Peer-to-Peer Electronic Cash System</i>. <a href="https://bitcoin.org/bitcoin.pdf">bitcoin.org/bitcoin.pdf</a></li>
       </ol>
-    </details>
-    <details>
-      <summary><span class="en">How this site was made (AI use)</span><span class="ar">كيف صُنع الموقع (استخدام الذكاء الاصطناعي)</span></summary>
-      <p class="en">The team used Claude (Anthropic), an AI assistant, to draft the code and first-draft text in English and Arabic. The SHA-256 output was checked against a standard tool. The mechanism was checked against NIST IR 8202. Graphics are simple code drawings, with no borrowed media. Items still to check by a human: the Arabic wording and the novice test.</p>
-      <p class="ar">استخدم الفريق Claude من Anthropic، وهو مساعد ذكاء اصطناعي، لكتابة الشيفرة والمسودة الأولى للنص بالإنجليزية والعربية. تم التحقق من مخرجات SHA-256 مقابل أداة قياسية، وتم التحقق من الآلية مقابل NIST IR 8202. الرسوم بسيطة ومكتوبة بالشيفرة، ولا توجد وسائط مقتبسة. ما زال على الفريق التحقق من الصياغة العربية واختبار المبتدئين.</p>
-    </details>
+    </div>
+
+    <div class="gcard">
+      <h3>How this game was made</h3>
+      <p>The team used Claude (Anthropic), an AI assistant, to draft the code and text. Fingerprints are real SHA-256 values, shortened to 4 characters. The game is a simplified model: real blockchains also use digital signatures and agreed rules. Blip the robot uses ready-written answers, not live AI. All names and numbers are made up. Graphics are drawn in code; no borrowed media.</p>
+    </div>
+
+    <p><a class="eval off" id="evalBtn" href="#">Rate this website (official form)</a></p>
+    <p style="font-size:15px;color:var(--mute)">Team <b id="teamId">T-00</b>: Raghad Aljadani, Maria Alharbi, Ruba Baskran, Shouq Alabdullah. CPIS 360 project.</p>
   </div>
 </section>
 </main>
 
-<footer>
-  <span><span class="en">Team</span><span class="ar">الفريق</span> <span class="mono" id="teamId2">T-00</span>: Raghad Aljadani, Maria Alharbi, Ruba Baskran, Shouq Alabdullah</span>
-  <a id="evalFoot" href="#" data-act="eval"><span class="en">Official visitor evaluation</span><span class="ar">نموذج تقييم الزوار</span></a>
-  <span><span class="en">CPIS 360 project. Fictional scenario.</span><span class="ar">مشروع CPIS 360. سيناريو خيالي.</span></span>
-</footer>
-
 <style>
-.bot{position:fixed;right:14px;bottom:14px;z-index:30;width:84px;height:84px;border-radius:50%;border:4px solid var(--ink);background:var(--lav);box-shadow:0 6px 0 var(--ink);padding:0;display:grid;place-items:center;cursor:pointer}
-.bot:hover{background:#e4d9f7}
-.bot svg{width:66px;height:66px}
-.bot .dot{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:var(--orange);border:3px solid #fff}
-.botp{position:fixed;left:10px;right:10px;bottom:108px;max-width:440px;margin-inline:auto;z-index:31;background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--purple);max-height:min(70vh,560px);overflow:auto;padding:16px}
-.botp[hidden]{display:none}
-.bh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.bh h3{margin:0;flex:1;font-size:21px}
-.bh button{min-width:44px;min-height:44px;padding:0;border-radius:14px}
-.menu{display:grid;gap:10px}
-.menu button{text-align:start;border-radius:16px;padding:12px 16px;font-size:16px;line-height:1.3}
-.step{background:var(--lav);border-radius:18px;padding:14px;margin-bottom:12px}
-.step .n{font-weight:900;color:var(--deep);font-size:14px}
-.step p{margin:6px 0 0;font-size:16px}
-.todo{font-weight:800;margin:10px 0;padding:10px 12px;border-radius:14px;background:#fff;border:3px dashed var(--purple)}
-.todo.ok{border:3px solid var(--ok);background:#e6f6fd}
-.bar{display:flex;gap:6px;margin-bottom:10px}
-.bar span{flex:1;height:10px;border-radius:999px;background:#e2dcee}
-.bar span.on{background:var(--orange)}
-@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.bot{position:fixed;right:14px;bottom:14px;z-index:40;width:82px;height:82px;border-radius:50%;border:5px solid var(--ink);background:var(--teal);box-shadow:0 6px 0 var(--ink);padding:0;display:grid;place-items:center}
+.bot svg{width:60px;height:60px}
+.bot .dot{position:absolute;top:0;right:0;width:20px;height:20px;border-radius:50%;background:var(--pink);border:3px solid var(--ink)}
+.chat{position:fixed;left:10px;right:10px;bottom:106px;z-index:41;max-width:420px;margin:0 auto;background:#fff;border:5px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);display:flex;flex-direction:column;max-height:min(72vh,560px)}
+.chat .ch{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:4px solid var(--ink);background:var(--teal);border-radius:20px 20px 0 0;color:#fff}
+.chat .ch b{flex:1;font-family:"Baloo 2",sans-serif;font-size:21px}
+.chat .ch button{min-height:40px;min-width:40px;padding:0;box-shadow:none;border-width:3px}
+.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.m{max-width:85%;padding:8px 12px;border-radius:16px;font-size:16px;line-height:1.35;border:3px solid var(--ink)}
+.m.b{background:#eaf8f5;align-self:flex-start}
+.m.u{background:var(--yel);align-self:flex-end}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.chips button{min-height:38px;padding:4px 12px;font-size:14px;box-shadow:0 3px 0 var(--ink);border-width:3px}
+.ask{display:flex;gap:8px;padding:10px 12px;border-top:4px solid var(--ink)}
+.ask input{flex:1;font:inherit;font-size:16px;border:3px solid var(--ink);border-radius:999px;padding:8px 14px;min-height:46px}
+.ask button{min-height:46px;padding:6px 16px;box-shadow:0 3px 0 var(--ink)}
 </style>
-<button class="bot" id="botBtn" type="button" data-act="botToggle" aria-expanded="false" aria-controls="bot" aria-label="Robot guide / المساعد الآلي">
-  <span class="dot" aria-hidden="true"></span>
+<button class="bot" id="botBtn" type="button" data-act="chat" aria-label="Ask Blip the robot" aria-expanded="false">
+  <span class="dot"></span>
   <svg viewBox="0 0 100 100" aria-hidden="true">
-    <circle cx="50" cy="44" r="34" fill="#f7f5fb" stroke="#2b2540" stroke-width="4"/>
-    <rect x="22" y="30" width="56" height="34" rx="17" fill="#1f1b2b"/>
-    <rect x="36" y="40" width="10" height="12" rx="3" fill="#fff"/>
-    <rect x="54" y="40" width="10" height="12" rx="3" fill="#fff"/>
-    <rect x="17" y="40" width="8" height="14" rx="4" fill="#d9d2e8" stroke="#2b2540" stroke-width="3"/>
-    <rect x="75" y="40" width="8" height="14" rx="4" fill="#d9d2e8" stroke="#2b2540" stroke-width="3"/>
-    <rect x="30" y="74" width="40" height="22" rx="11" fill="#f7f5fb" stroke="#2b2540" stroke-width="4"/>
-    <circle cx="50" cy="85" r="4" fill="#ffb24d"/>
-    <circle cx="74" cy="14" r="5" fill="#7c5cb0"/>
+    <rect x="47" y="4" width="6" height="12" fill="#2a1d47"/><circle cx="50" cy="6" r="6" fill="#f6cf57" stroke="#2a1d47" stroke-width="3"/>
+    <rect x="16" y="16" width="68" height="54" rx="20" fill="#fff" stroke="#2a1d47" stroke-width="5"/>
+    <rect x="26" y="28" width="48" height="30" rx="12" fill="#2a1d47"/>
+    <rect x="36" y="36" width="9" height="12" rx="3" fill="#f6cf57"/><rect x="55" y="36" width="9" height="12" rx="3" fill="#f6cf57"/>
+    <rect x="30" y="72" width="40" height="22" rx="10" fill="#fff" stroke="#2a1d47" stroke-width="5"/>
+    <circle cx="50" cy="83" r="5" fill="#e85a9b"/>
   </svg>
 </button>
-<div class="botp" id="bot" role="dialog" aria-modal="false" hidden>
-  <div class="bh">
-    <h3 id="botTitle"></h3>
-    <button type="button" data-act="botClose" aria-label="Close / إغلاق">✕</button>
-  </div>
-  <div id="botBody"></div>
+<div class="chat hide" id="chat" role="dialog" aria-label="Chat with Blip">
+  <div class="ch"><b>Blip the robot</b><button type="button" data-act="chatClose" aria-label="Close chat">✕</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="ask" id="askForm">
+    <input id="askIn" type="text" placeholder="Type a question…" autocomplete="off" aria-label="Your question">
+    <button class="pink" type="submit">Ask</button>
+  </form>
 </div>
 
 <script>
-{
-/* ===== TEAM SETTINGS: edit these two lines before publishing ===== */
-const TEAM_ID = "T-00";          // your instructor-issued team ID
-const EVAL_URL = "";             // the official evaluation link from your instructor
-/* ================================================================= */
+(function(){
+/* ===== TEAM SETTINGS: edit these two lines ===== */
+var TEAM_ID = "T-00";      // your instructor-issued team ID
+var EVAL_URL = "";         // official evaluation link
+/* ============================================== */
 
-// SHA-256 (FIPS 180-4), synchronous.
-const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+// ---------- SHA-256 (FIPS 180-4) ----------
+var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
 function sha256(str){
-  const msg=new TextEncoder().encode(str),l=msg.length,n=((l+9+63)>>6)<<6,b=new Uint8Array(n);
-  b.set(msg);b[l]=0x80;const dv=new DataView(b.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l/0x20000000));
-  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-  const W=new Uint32Array(64),r=(x,s)=>(x>>>s)|(x<<(32-s));
-  for(let o=0;o<n;o+=64){
-    for(let t=0;t<16;t++)W[t]=dv.getUint32(o+t*4);
-    for(let t=16;t<64;t++){const a=W[t-15],c=W[t-2];W[t]=(W[t-16]+(r(a,7)^r(a,18)^(a>>>3))+W[t-7]+(r(c,17)^r(c,19)^(c>>>10)))>>>0}
-    let[a,bb,c,d,e,f,g,h]=H;
-    for(let t=0;t<64;t++){
-      const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[t]+W[t])>>>0;
-      const t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))>>>0;
+  var bytes=unescape(encodeURIComponent(str)),l=bytes.length,n=((l+9+63)>>6)<<6,b=new Uint8Array(n),i,t,o;
+  for(i=0;i<l;i++)b[i]=bytes.charCodeAt(i);
+  b[l]=0x80;var dv=new DataView(b.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l/0x20000000));
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var W=new Uint32Array(64);function r(x,s){return (x>>>s)|(x<<(32-s))}
+  for(o=0;o<n;o+=64){
+    for(t=0;t<16;t++)W[t]=dv.getUint32(o+t*4);
+    for(t=16;t<64;t++){var a1=W[t-15],c1=W[t-2];W[t]=(W[t-16]+(r(a1,7)^r(a1,18)^(a1>>>3))+W[t-7]+(r(c1,17)^r(c1,19)^(c1>>>10)))>>>0}
+    var a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(t=0;t<64;t++){
+      var t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[t]+W[t])>>>0;
+      var t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))>>>0;
       h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=bb;bb=a;a=(t1+t2)>>>0;
     }
-    H=H.map((v,i)=>(v+[a,bb,c,d,e,f,g,h][i])>>>0);
+    var v=[a,bb,c,d,e,f,g,h];for(t=0;t<8;t++)H[t]=(H[t]+v[t])>>>0;
   }
-  return H.map(v=>v.toString(16).padStart(8,"0")).join("");
+  return H.map(function(x){return ("00000000"+x.toString(16)).slice(-8)}).join("");
 }
+function fp(s){return sha256(s).slice(0,4).toUpperCase()}
+window.sha256=sha256;
 
-// ---- language ----
-let lang="en";
-const t=(en,ar)=>lang==="ar"?ar:en;
-const AR="٠١٢٣٤٥٦٧٨٩",num=v=>lang==="ar"?String(v).replace(/\d/g,d=>AR[d]):String(v);
-const short=h=>h.slice(0,8);
-const $=id=>document.getElementById(id);
+function $(id){return document.getElementById(id)}
 
-// ---- fictional ledger (fixed English record so both languages show the same fingerprints) ----
-const BASE=[
-  {kind:"in",qty:25,who:"A"},
-  {kind:"in",qty:40,who:"B"},
-  {kind:"out",qty:30,where:4},
-  {kind:"out",qty:20,where:7}
+// ---------- shared story data (made up) ----------
+var RECS=["Mia gave 2 books","Leo gave 1 ball","Zoe gave 5 crayons"];
+var START="0000";
+function chainOf(recs){var prev=START,out=[];for(var i=0;i<recs.length;i++){var me=fp(recs[i]+"|"+prev);out.push({rec:recs[i],prev:prev,me:me});prev=me}return out}
+var GOOD=chainOf(RECS.concat(["Sam gave 3 cars"]));
+
+// ---------- progress ----------
+var LEVELS=[
+  {name:"Pack a block",sub:"A block is a box of records"},
+  {name:"Magic fingerprint",sub:"Change a word, see what happens"},
+  {name:"Link the chain",sub:"Join blocks in the right order"},
+  {name:"Catch Sneaky Fox",sub:"Find the block that was changed"},
+  {name:"Friends keep copies",sub:"Spot the copy that is different"}
 ];
-const rec=(b,i)=>`block=${i+1};${b.kind==="in"?"received;baskets="+b.qty+";donor=group "+b.who:"delivered;baskets="+b.qty+";district="+b.where}`;
-const GEN="0".repeat(64);
-function build(blocks){const prev=[],hash=[];blocks.forEach((b,i)=>{prev[i]=i?hash[i-1]:GEN;hash[i]=sha256(rec(b,i)+";prev="+prev[i])});return{prev,hash}}
-const ORIG=build(BASE);
+var done=[false,false,false,false,false],justDone=-1,cur=0,L={};
+try{var saved=JSON.parse(localStorage.getItem("chainAdv")||"null");if(saved&&saved.length===5)done=saved}catch(e){}
+function save(){try{localStorage.setItem("chainAdv",JSON.stringify(done))}catch(e){}}
+function count(){var c=0;for(var i=0;i<5;i++)if(done[i])c++;return c}
+function nextOpen(){for(var i=0;i<5;i++)if(!done[i])return i;return 4}
 
-let S,tourIdx=0,tourOn=false,botMode="menu",botText="";
-function fresh(){S={blocks:BASE.map(b=>({...b})),prev:[...ORIG.prev],pred:null,compared:false,repairs:0,qok:false,rok:false}}
-fresh();
-const actual=()=>S.blocks.map((b,i)=>sha256(rec(b,i)+";prev="+S.prev[i]));
-const links=h=>S.blocks.map((b,i)=>i===0?true:S.prev[i]===h[i-1]);
-const edited=()=>S.blocks[1].qty!==40;
+// ---------- screens ----------
+function show(id){["home","level","grown"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo(0,0)}
 
-function recText(b){return b.kind==="in"
-  ?t(`Received ${b.qty} baskets from group ${b.who}`,`استلام ${num(b.qty)} سلة من المجموعة ${b.who==="A"?"أ":"ب"}`)
-  :t(`Delivered ${b.qty} baskets to District ${b.where}`,`تسليم ${num(b.qty)} سلة إلى الحيّ ${num(b.where)}`)}
-
-function renderChain(){
-  const h=actual(),ok=links(h);
-  let html="";
-  S.blocks.forEach((b,i)=>{
-    if(i){
-      const lbl=ok[i]?t("linked","مرتبط"):t("broken","مقطوع");
-      html+=`<div class="lk ${ok[i]?"":"broken"}" role="img" aria-label="${lbl}"><svg viewBox="0 0 40 24" aria-hidden="true">${ok[i]?'<path d="M2 12h30M26 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3"/>':'<path d="M2 12h12M24 12h14M15 4l10 16M25 4L15 20" fill="none" stroke="currentColor" stroke-width="3"/>'}</svg><span>${ok[i]?"✓ ":"✕ "}${lbl}</span></div>`;
+function renderMap(){
+  $("score").textContent="★ "+count()+"/5";
+  var html="",open=nextOpen();
+  for(var i=0;i<5;i++){
+    var st=done[i]?"done":(i===open?"open":"lock");
+    var icon=done[i]?"★":(st==="lock"?"🔒":String(i+1));
+    html+='<div class="stop"><button type="button" class="node '+st+'" data-act="lvl" data-v="'+i+'" '+(st==="lock"?'disabled':'')+' aria-label="Level '+(i+1)+': '+LEVELS[i].name+(done[i]?" (done)":st==="lock"?" (locked)":"")+'">'+icon+'</button><div class="t"><b>'+(i+1)+'. '+LEVELS[i].name+'</b><span>'+LEVELS[i].sub+'</span></div></div>';
+    if(i<4){
+      var on=done[i],grow=(i===justDone);
+      html+='<div class="links'+(i%2===1?' r':'')+(on?' on':'')+(grow?' grow':'')+'" aria-hidden="true"><span class="lnk"></span><span class="lnk"></span><span class="lnk"></span><span class="lnk"></span></div>';
     }
-    const changed=b.qty!==BASE[i].qty||S.prev[i]!==ORIG.prev[i];
-    const fpBad=h[i]!==ORIG.hash[i];
-    html+=`<article class="blk ${changed?"changed":""}" aria-label="${t("Block","الكتلة")} ${i+1}">
-      <h3>${t("Block","الكتلة")} ${num(i+1)}</h3>
-      <div class="r">${recText(b)}</div>
-      ${i===1?`<div class="stp"><button type="button" data-act="qty" data-v="-1" aria-label="${t("Fewer","أقل")}">−</button><output>${num(b.qty)}</output><button type="button" data-act="qty" data-v="1" aria-label="${t("More","أكثر")}">+</button></div>`:""}
-      <div class="row">${t("Previous fingerprint","بصمة السابقة")}<span class="fp">${i?short(S.prev[i]):"00000000"}</span></div>
-      <div class="row">${t("This fingerprint","بصمة هذه الكتلة")}<span class="fp ${fpBad?"bad":""}">${short(h[i])}</span></div>
-    </article>`;
-  });
-  $("chain").innerHTML=html;
-  const broken=ok.some(x=>!x);
-  $("repair").disabled=!broken;
-  $("compare").disabled=!(edited()&&!broken)||S.compared;
-  if(S.compared)renderCopies(h);else $("copies").hidden=true;
+  }
+  $("map").innerHTML=html;
+  $("trophy").innerHTML=count()===5?'<div class="trophy"><h2>You are a Chain Master! ★</h2><p>You built a full chain. You learned: blocks hold records, fingerprints change when data changes, links show changes, and many copies keep everyone honest.</p></div>':"";
+  justDone=-1;
 }
 
-function renderCopies(h){
-  const names=[t("Your copy","نسختك"),t("Pantry office","مكتب البنك"),t("Donor rep.","ممثل المتبرعين"),t("Partner charity","الجمعية الشريكة")];
-  const last=[h[3],ORIG.hash[3],ORIG.hash[3],ORIG.hash[3]];
-  $("copies").innerHTML=names.map((n,i)=>{const odd=last[i]!==ORIG.hash[3];return `<div class="cp ${odd?"odd":""}"><b>${n}</b><span class="fp">${short(last[i])}</span>${odd?t("✕ does not match","✕ لا تتطابق"):t("✓ matches","✓ تتطابق")}</div>`}).join("");
-  $("copies").hidden=false;
+function head(i,goal){
+  return '<div class="lhead"><button type="button" class="back" data-act="map">← Map</button><h2 style="margin:0">Level '+(i+1)+'</h2></div>'+
+    '<h3>'+LEVELS[i].name+'</h3><div class="goal">'+goal+'</div>';
 }
+function winBox(lesson){return '<div class="win" id="win"><h2>Level complete! ★</h2><p>'+lesson+'</p><button class="pink" type="button" data-act="finish">Add the link to my map →</button></div>'}
 
-function say(el,title,body,bad){el.className="fb"+(bad?" bad":"");el.innerHTML=`<strong>${title}</strong>${body}`}
-function clearFb(){["tryFb","qFb","rFb"].forEach(id=>{$(id).innerHTML="";$(id).className="fb"})}
-
-function afterEdit(){
-  if(!edited()){say($("tryFb"),t("Back to the original","رجعت للأصل"),t("Same input, same fingerprint. That is why anyone can check the chain.","نفس المدخل يعطي نفس البصمة. لهذا يقدر أي شخص يفحص السلسلة."));return}
-  const right=S.pred==="b";
-  say($("tryFb"),t("What changed, and why","ماذا تغيّر، ولماذا"),
-    (right?t("Good prediction! ","توقّعك صحيح! "):t("Not quite. ","ليس تماماً. "))+
-    t(`Block 2's fingerprint comes from its record. Changing 40 to ${S.blocks[1].qty} gives a new fingerprint. Block 3 still stores the old one, so the link breaks.`,
-      `بصمة الكتلة ٢ تُحسب من سجلها. تغيير ٤٠ إلى ${num(S.blocks[1].qty)} أعطى بصمة جديدة. الكتلة ٣ ما زالت تحفظ القديمة، فينكسر الرابط.`),!right);
+// ---------- levels ----------
+var R={
+  0:function(){
+    var s=L,html=head(0,'<b>Goal:</b> tap each record card to put it into the block box.');
+    html+='<div class="box '+(s.packed.length===3?'full':'')+'"><h3>'+(s.packed.length===3?'Block #1 (closed)':'Block box ('+s.packed.length+'/3)')+'</h3>';
+    s.packed.forEach(function(k){html+='<div class="rec">'+RECS[k]+'</div>'});
+    if(!s.packed.length)html+='<p style="color:var(--mute)">Empty. Tap a card below.</p>';
+    html+='</div><div class="pile">';
+    [1,0,2].forEach(function(k){if(s.packed.indexOf(k)<0)html+='<button type="button" class="card yel" data-act="pack" data-v="'+k+'">'+RECS[k]+'</button>'});
+    html+='</div><div class="say" id="say">'+s.say+'</div>';
+    if(s.packed.length===3)html+=winBox('A <b>block</b> is like a box that holds records. When it is full, it is closed and gets a number. A blockchain is many blocks in a row.');
+    html+='<p class="sample">Toy-library records are made up.</p>';
+    return html;
+  },
+  1:function(){
+    var s=L,rec="Mia gave "+s.n+" books",f=fp(rec);
+    var html=head(1,'<b>Goal:</b> change the number, then change it back. Watch the fingerprint!');
+    html+='<div class="box full" style="text-align:center"><div class="rec" style="font-size:22px">'+rec+'</div><p style="margin:10px 0 4px">Fingerprint</p><span class="fp big '+(s.n!==2?'red':'')+'">'+f+'</span></div>';
+    html+='<div class="row"><button type="button" class="pink" data-act="fpChange" '+(s.n!==2?'disabled':'')+'>Change 2 → 9</button><button type="button" class="teal" data-act="fpBack" '+(s.n===2?'disabled':'')+'>Change back to 2</button></div>';
+    html+='<div class="say" id="say">'+s.say+'</div>';
+    if(s.back)html+=winBox('A <b>fingerprint</b> (called a hash) is a short code made from the words. Same words always give the same fingerprint. Change even one number, and the fingerprint is totally different.');
+    return html;
+  },
+  2:function(){
+    var s=L,html=head(2,'<b>Goal:</b> tap the block whose <b>“Before me”</b> code matches the last block in your chain.');
+    html+='<div class="chainv"><div class="blk start"><b>Start</b><small>Fingerprint: <span class="fp">'+START+'</span></small></div>';
+    s.linked.forEach(function(k){var b=GOOD[k];html+='<div class="jn"><i></i>linked<i></i></div><div class="blk on"><b>'+b.rec+'</b><small>Before me: <span class="fp">'+b.prev+'</span> · Me: <span class="fp">'+b.me+'</span></small></div>'});
+    html+='</div>';
+    if(s.linked.length<3){
+      var last=s.linked.length?GOOD[s.linked[s.linked.length-1]].me:START;
+      html+='<p style="margin-top:16px;font-weight:900">Find “Before me: <span class="fp">'+last+'</span>”</p><div class="pile">';
+      [2,0,1].forEach(function(k){if(s.linked.indexOf(k)<0){var b=GOOD[k];html+='<button type="button" class="blk" data-act="link" data-v="'+k+'" id="lb'+k+'"><b>'+b.rec+'</b><small>Before me: <span class="fp">'+b.prev+'</span> · Me: <span class="fp">'+b.me+'</span></small></button>'}});
+      html+='</div>';
+    }
+    html+='<div class="say '+(s.bad?'bad':'')+'" id="say">'+s.say+'</div>';
+    if(s.linked.length===3)html+=winBox('Each block keeps the fingerprint of the block <b>before</b> it. That is the <b>chain</b>. It locks the blocks in order.');
+    return html;
+  },
+  3:function(){
+    var s=L,recs=RECS.concat(["Sam gave 3 cars"]);recs[1]="Leo gave 9 balls";
+    var html=head(3,'<b>Sneaky Fox</b> changed one block! Look for the <b>broken link</b>, then tap the block that was changed.');
+    html+='<div class="chainv">';
+    for(var i=0;i<4;i++){
+      var me=fp(recs[i]+"|"+GOOD[i].prev);
+      if(i){var ok=GOOD[i].prev===fp(recs[i-1]+"|"+GOOD[i-1].prev);html+='<div class="jn '+(ok?'':'broken')+'"><i></i>'+(ok?'linked':'BROKEN')+'<i></i></div>'}
+      var cls=s.found&&i===1?'bad':'';
+      html+='<button type="button" class="blk '+cls+'" data-act="fox" data-v="'+i+'" id="fx'+i+'"><b>Block '+(i+1)+': '+recs[i]+'</b><small>Before me: <span class="fp">'+GOOD[i].prev+'</span> · Me now: <span class="fp '+(i===1?'red':'')+'">'+me+'</span></small></button>';
+    }
+    html+='</div><div class="say '+(s.bad?'bad':'')+'" id="say">'+s.say+'</div>';
+    if(s.found)html+=winBox('Fox changed Block 2, so its fingerprint changed. Block 3 still remembers the <b>old</b> fingerprint, so the link broke. That is how a blockchain shows a sneaky change.');
+    return html;
+  },
+  4:function(){
+    var s=L,last=GOOD[3].me,fake=fp("Leo gave 9 balls|x");
+    var html=head(4,'Four friends each keep a <b>copy</b> of the chain. Tap the copy that is <b>different</b>.');
+    var people=[["Leo",last],["Max",fake],["Mia",last],["Zoe",last]];
+    html+='<div class="books">';
+    people.forEach(function(p,i){var cls=s.odd&&i===1?'pink':(s.odd?'teal':'');html+='<button type="button" class="book '+cls+'" data-act="copy" data-v="'+i+'" id="cp'+i+'"><span class="nm">'+p[0]+'</span>Last fingerprint<br><span class="fp">'+p[1]+'</span></button>'});
+    html+='</div><div class="say '+(s.bad?'bad':'')+'" id="say">'+s.say+'</div>';
+    if(s.odd&&!s.quiz){
+      html+='<div class="goal" style="margin-top:18px"><b>Last question!</b> The chain says “Mia gave 2 books”. Does the chain <b>prove</b> she really gave 2?</div><div class="opts">'+
+        '<button type="button" data-act="quiz" data-v="a">Yes, a blockchain is always true.</button>'+
+        '<button type="button" data-act="quiz" data-v="b">No, it only shows nobody changed it later.</button>'+
+        '<button type="button" data-act="quiz" data-v="c">Yes, because many friends have copies.</button></div>'+
+        '<div class="say '+(s.qbad?'bad':'')+'">'+s.qsay+'</div>';
+    }
+    if(s.quiz)html+=winBox('Many people keep copies, so one changed copy is easy to spot. But remember: the chain keeps records from being changed <b>later</b>. Someone still has to count the books right at the start!');
+    return html;
+  }
+};
+var START_STATE={
+  0:function(){return{packed:[],say:""}},
+  1:function(){return{n:2,changed:false,back:false,say:""}},
+  2:function(){return{linked:[],say:"",bad:false}},
+  3:function(){return{found:false,say:"",bad:false}},
+  4:function(){return{odd:false,quiz:false,say:"",bad:false,qsay:"",qbad:false}}
+};
+function openLevel(i){cur=i;L=START_STATE[i]();show("level");draw()}
+function draw(focusId){
+  $("stage").innerHTML=R[cur]();
+  if(focusId&&$(focusId))$(focusId).focus();
+  if(chatOpen)chips();
 }
+function shake(id){var el=$(id);if(!el)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
+function showWin(){var w=$("win");if(w)w.scrollIntoView({behavior:"smooth",block:"center"})}
 
-function renderCopiesAndButtons(){renderChain()}
-
-// ---- robot tour: each step unlocks only after the action is done ----
-const TOUR=[
-  {id:"try", go:"try", en:{t:"Predict",x:"A blockchain is a chain of blocks. Guess what happens if Block 2 changes.",d:"Pick an answer in “Try it”."}, ar:{t:"التوقّع",x:"البلوك تشين سلسلة كتل. خمّن ماذا يحدث إذا تغيّرت الكتلة ٢.",d:"اختر إجابة في قسم “جرّب”."}, done:()=>!!S.pred},
-  {id:"qty", go:"chain", en:{t:"Change a block",x:"Each block has a fingerprint. Change Block 2 with + or − and watch the link.",d:"Use + or − on Block 2."}, ar:{t:"غيّر كتلة",x:"كل كتلة لها بصمة. غيّر الكتلة ٢ بـ + أو − وشاهد الرابط.",d:"استخدم + أو − على الكتلة ٢."}, done:()=>edited()},
-  {id:"repair", go:"repair", en:{t:"Try to hide it",x:"Changing an old block breaks the later links. Press “Hide the change” until every link is fixed.",d:"Press “Hide the change” until all links show ✓."}, ar:{t:"حاول تخفيه",x:"تغيير كتلة قديمة يكسر الروابط اللاحقة. اضغط “أخفِ التغيير” حتى تصلح كل الروابط.",d:"اضغط “أخفِ التغيير” حتى تصير كل الروابط ✓."}, done:()=>S.repairs>0&&!links(actual()).some(x=>!x)},
-  {id:"compare", go:"copies", en:{t:"Compare copies",x:"Other people keep their own copies. Compare them with yours.",d:"Press “Compare copies”."}, ar:{t:"قارن النسخ",x:"أشخاص آخرون يحتفظون بنسخهم. قارن نسختك بنسخهم.",d:"اضغط “قارن النسخ”."}, done:()=>S.compared},
-  {id:"check", go:"check", en:{t:"Quick check",x:"A chain proves a record was not changed later. It does not prove the number was true.",d:"Answer the quick check correctly."}, ar:{t:"اختبار سريع",x:"السلسلة تثبت أن السجل لم يتغيّر لاحقاً. لكنها لا تثبت أن الرقم صحيح.",d:"أجب عن الاختبار السريع إجابة صحيحة."}, done:()=>S.qok},
-  {id:"case", go:"case", en:{t:"Keep data safe",x:"Never put family details on a chain. Choose the safe record.",d:"Choose the safe record in the case."}, ar:{t:"احمِ البيانات",x:"لا تضع تفاصيل العائلات على السلسلة أبداً. اختر السجل الآمن.",d:"اختر السجل الآمن في الحالة."}, done:()=>S.rok},
-  {id:"finish", go:"finish", en:{t:"Finish",x:"Well done! You finished the guide. Please rate the site with the official form.",d:"Rate the site with the official form."}, ar:{t:"النهاية",x:"أحسنت! خلصت الجولة. قيّم الموقع من النموذج الرسمي.",d:"قيّم الموقع من النموذج الرسمي."}, done:()=>true}
+// ---------- chatbot (ready-written answers, not live AI) ----------
+var KB=[
+  {k:["blockchain"],a:"A blockchain is a list of records kept in blocks. Each block holds the fingerprint of the block before it, like links in a chain. Many people keep copies."},
+  {k:["block","box"],a:"A block is like a box of records, for example “Mia gave 2 books”. When it is full it is closed and joined to the chain."},
+  {k:["fingerprint","hash","code","sha"],a:"A fingerprint (grown-ups say “hash”) is a short code made from the words in a block. Same words give the same code. Change one letter and the code is totally different."},
+  {k:["link","linked","order","before"],a:"Each block writes down the fingerprint of the block before it. That makes a link. If an old block changes, its fingerprint changes and the next link breaks."},
+  {k:["change","cheat","fox","sneaky","hack","trick"],a:"If someone changes an old block, its fingerprint changes. The next block still has the old fingerprint, so the link breaks and everyone can see it."},
+  {k:["copy","copies","friends","share","computer","node"],a:"Lots of people keep the same copy of the chain. If one copy is different, the others can see it does not match."},
+  {k:["true","prove","proof","lie","wrong"],a:"Good question! A blockchain shows a record was not changed later. It cannot check if the record was right in the first place. Someone still has to count carefully."},
+  {k:["bitcoin","money","crypto","coin"],a:"Bitcoin is a kind of digital money that uses a blockchain to keep track of who paid whom. But blockchains can store other records too, like a toy library list."},
+  {k:["mine","mining","miner"],a:"In some blockchains, special computers solve a hard puzzle before adding a new block. That is called mining. It makes cheating slow and costly."},
+  {k:["who","invent","made","first"],a:"The idea became famous in 2008 with Bitcoin, written by someone using the name Satoshi Nakamoto. Nobody knows for sure who that is!"},
+  {k:["name","private","secret","safe","personal"],a:"Never put private things like names or addresses on a blockchain. It is very hard to delete. Keep only safe facts, like how many toys."},
+  {k:["use","used","where","why","good"],a:"Blockchains can help people trust shared records, like donations, school certificates or where food came from."},
+  {k:["hello","hi","hey"],a:"Hi! I am Blip. Ask me anything about blockchains, or tap a question below."},
+  {k:["thank"],a:"You are welcome! Keep building your chain!"}
 ];
-
-function goTo(id){const el=$(id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("pulse");void el.offsetWidth;el.classList.add("pulse")}
-
-function botHead(){
-  const titles={menu:t("Hi! I am your guide","مرحباً! أنا دليلك"),tour:t("Guided tour","الجولة الإرشادية"),text:botText==="donor"?t("Why it matters for donors","ليش يهم المتبرعين؟"):t("In 30 seconds","في ٣٠ ثانية")};
-  $("botTitle").textContent=titles[botMode];
+var HINTS=[
+  "Tap each yellow card to put it in the box. You need 3 records.",
+  "Press “Change 2 → 9” and look at the fingerprint. Then press “Change back to 2”.",
+  "Look at the last block's fingerprint. Find the card that says “Before me” with the same code.",
+  "Find the red BROKEN link. The block just above it is the one Fox changed.",
+  "Compare the last fingerprints. Three are the same. Tap the one that is different."
+];
+var chatOpen=false,greeted=false;
+function addMsg(t,who){var d=document.createElement("div");d.className="m "+who;d.textContent=t;$("msgs").appendChild(d);$("msgs").scrollTop=$("msgs").scrollHeight}
+function answer(q){
+  var s=q.toLowerCase();
+  if(/hint|help|stuck|how do i|what do i/.test(s)){
+    if(!$("level").classList.contains("hide"))return "Hint for Level "+(cur+1)+": "+HINTS[cur];
+    return "Press ▶ Play or tap the bouncing yellow circle on the map to start the next level.";
+  }
+  var best=null,score=0;
+  KB.forEach(function(e){var sc=0;e.k.forEach(function(w){if(s.indexOf(w)>=0)sc+=w.length});if(sc>score){score=sc;best=e}});
+  return best?best.a:"Hmm, I am a small robot and I only know about blockchains. Try one of the questions below!";
 }
-
-function renderBot(){
-  botHead();
-  const b=$("botBody");
-  if(botMode==="menu"){
-    b.innerHTML=`<div class="menu">
-      <button type="button" class="purp" data-act="tour">${t("▶ Guided tour (step by step)","▶ الجولة الإرشادية (خطوة بخطوة)")}</button>
-      <button type="button" data-act="text" data-v="short">${t("⏱ Explain in 30 seconds","⏱ اشرح لي في ٣٠ ثانية")}</button>
-      <button type="button" data-act="text" data-v="donor">${t("🤝 Why it matters for donors","🤝 ليش يهم المتبرعين؟")}</button>
-      <button type="button" data-act="sources">${t("📚 Show sources","📚 وريني المصادر")}</button>
-      <button type="button" data-act="restart">${t("↺ Restart the demo","↺ ابدأ التجربة من جديد")}</button>
-    </div>`;
-  }
-  else if(botMode==="text"){
-    const body=botText==="donor"
-      ?t("Donors want to know their gift was recorded and not changed. A chain helps them check old records. It cannot prove the first number was true, so the pantry still needs a second person to check each count.","المتبرعون يريدون التأكد أن تبرعهم سُجّل ولم يتغيّر. السلسلة تساعدهم يفحصون السجلات القديمة. لكنها لا تثبت أن الرقم الأول صحيح، لذلك يحتاج البنك شخصاً ثانياً يتحقق من كل عدّ.")
-      :t("A blockchain is a chain of blocks. Each block has a fingerprint of the block before it. Change an old block, and its fingerprint changes. The next link breaks, so people notice.","البلوك تشين سلسلة كتل. كل كتلة لها بصمة للكتلة اللي قبلها. إذا غيّرت كتلة قديمة، تتغيّر بصمتها، فينكسر الرابط اللي بعدها، والناس يلاحظون.");
-    b.innerHTML=`<p style="font-size:17px">${body}</p><div class="ctl"><button type="button" data-act="menu">${t("← Back to menu","← رجوع للقائمة")}</button></div>`;
-  }
-  else if(botMode==="tour"){
-    const s=TOUR[tourIdx],c=lang==="ar"?s.ar:s.en,ok=s.done();
-    const bars=TOUR.map((_,i)=>`<span class="${i<=tourIdx?"on":""}"></span>`).join("");
-    b.innerHTML=`<div class="bar" aria-hidden="true">${bars}</div>
-      <div class="step"><div class="n">${t("Step","الخطوة")} ${num(tourIdx+1)} ${t("of","من")} ${num(TOUR.length)}</div><h3 style="margin-top:4px">${c.t}</h3><p>${c.x}</p></div>
-      <div class="todo ${ok?"ok":""}">${ok?t("✓ Done! You can go on.","✓ تم! تقدر تكمل."):"👉 "+c.d}</div>
-      <div class="ctl">
-        <button type="button" data-act="tprev" ${tourIdx===0?"disabled":""}>${t("← Back","← السابق")}</button>
-        <button type="button" data-act="tgo">${t("Show me","وريني")}</button>
-        <button type="button" class="solid" data-act="tnext" ${ok?"":"disabled"}>${tourIdx===TOUR.length-1?t("Finish ✓","إنهاء ✓"):t("Next →","التالي ←")}</button>
-      </div>`;
-  }
+function chips(){
+  var inLevel=!$("level").classList.contains("hide");
+  var list=(inLevel?["Give me a hint"]:[]).concat(["What is a blockchain?","What is a fingerprint?","Can it be changed?","Does it prove things are true?","What is Bitcoin?"]);
+  $("chips").innerHTML=list.map(function(c){return '<button type="button" data-act="chip">'+c+'</button>'}).join("");
 }
-
-function refresh(){
-  renderChain();
-  if(!$("bot").hidden)renderBot();
+function openChat(){
+  chatOpen=true;$("chat").classList.remove("hide");$("botBtn").setAttribute("aria-expanded","true");
+  if(!greeted){addMsg("Hi! I am Blip. Ask me anything about blockchains!","b");greeted=true}
+  chips();
 }
+function closeChat(){chatOpen=false;$("chat").classList.add("hide");$("botBtn").setAttribute("aria-expanded","false")}
+function ask(q){q=q.trim();if(!q)return;addMsg(q,"u");var a=answer(q);setTimeout(function(){addMsg(a,"b")},250)}
+$("askForm").addEventListener("submit",function(e){e.preventDefault();ask($("askIn").value);$("askIn").value=""});
 
-// ---- bot open/close ----
-function openBot(mode){
-  botMode=mode||"menu";
-  $("bot").hidden=false;$("botBtn").setAttribute("aria-expanded","true");
-  renderBot();
-  $("bot").focus();
-}
-function closeBot(){$("bot").hidden=true;$("botBtn").setAttribute("aria-expanded","false");$("botBtn").focus()}
-
-// ---- clicks ----
-document.addEventListener("click",e=>{
-  const el=e.target.closest("[data-act]");
-  if(!el)return;
-  const a=el.dataset.act,v=el.dataset.v;
-  if(a==="lang"){
-    lang=lang==="en"?"ar":"en";
-    document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.documentElement.dataset.lang=lang;
-    refresh();renderBot();clearFb();
-    document.querySelectorAll("[data-act=qa],[data-act=rec]").forEach(x=>{x.setAttribute("aria-pressed","false");x.disabled=false});$("qRetry").hidden=true;
-    return;
+// ---------- clicks ----------
+document.addEventListener("click",function(e){
+  var el=e.target.closest?e.target.closest("[data-act]"):null;if(!el)return;
+  var a=el.getAttribute("data-act"),v=el.getAttribute("data-v"),n=v===null?null:Number(v);
+  if(a==="play"){openLevel(nextOpen())}
+  else if(a==="lvl"){openLevel(n)}
+  else if(a==="map"){show("home");renderMap()}
+  else if(a==="grown"){show("grown")}
+  else if(a==="resetAll"){done=[false,false,false,false,false];save();renderMap()}
+  else if(a==="finish"){done[cur]=true;justDone=cur<4?cur:-1;save();show("home");renderMap();var m=$("map").querySelectorAll(".links")[cur];if(m)m.scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(a==="chat"){chatOpen?closeChat():openChat()}
+  else if(a==="chatClose"){closeChat()}
+  else if(a==="chip"){ask(el.textContent)}
+  else if(cur===0&&a==="pack"){L.packed.push(n);L.say=L.packed.length<3?"In it goes! "+(3-L.packed.length)+" more.":"The box is full, so the block closes.";draw();if(L.packed.length===3)showWin()}
+  else if(cur===1&&a==="fpChange"){L.n=9;L.changed=true;L.say="Look! One number changed, and the whole fingerprint changed.";draw()}
+  else if(cur===1&&a==="fpBack"){L.n=2;L.back=true;L.say="Back to 2, and the fingerprint is the same as before. Same words, same fingerprint!";draw();showWin()}
+  else if(cur===2&&a==="link"){
+    var last=L.linked.length?GOOD[L.linked[L.linked.length-1]].me:START;
+    if(GOOD[n].prev===last){L.linked.push(n);L.bad=false;L.say=L.linked.length<3?"Click! The codes match, so it links.":"All linked! Every block points to the one before it.";draw();if(L.linked.length===3)showWin()}
+    else{L.bad=true;L.say="Not this one: its “Before me” is "+GOOD[n].prev+", but we need "+last+". Try another!";draw();shake("lb"+n)}
   }
-  if(a==="pred"){
-    S.pred=v;
-    document.querySelectorAll("[data-act=pred]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)));
-    say($("tryFb"),t("Prediction saved","تم حفظ توقّعك"),t("Now press + or − on Block 2.","الحين اضغط + أو − على الكتلة ٢."));
-    refresh();
+  else if(cur===3&&a==="fox"){
+    if(L.found)return;
+    if(n===1){L.found=true;L.bad=false;L.say="You caught Sneaky Fox! Block 2 now says 9 balls, not 1.";draw();showWin()}
+    else if(n===2){L.bad=true;L.say="So close! Block 3 was not changed. Its link is broken because the block above it changed.";draw("fx2");shake("fx2")}
+    else{L.bad=true;L.say="This block looks fine. Find the red BROKEN link and look just above it.";draw("fx"+n);shake("fx"+n)}
   }
-  else if(a==="qty"){
-    const b=S.blocks[1];b.qty=Math.max(1,Math.min(99,b.qty+Number(v)));
-    S.compared=false;refresh();afterEdit();
-    const btn=document.querySelector(`#chain [data-act=qty][data-v="${v}"]`);btn&&btn.focus();
+  else if(cur===4&&a==="copy"){
+    if(L.odd)return;
+    if(n===1){L.odd=true;L.bad=false;L.say="Yes! Max's copy is different. Sneaky Fox changed it. The other three match, so they keep the real chain.";draw()}
+    else{L.bad=true;L.say=["Leo","","Mia","Zoe"][n]+"'s copy matches two others. Look for the one that does not match.";draw("cp"+n);shake("cp"+n)}
   }
-  else if(a==="repair"){
-    const h=actual(),ok=links(h),k=ok.findIndex(x=>!x);
-    if(k<0)return;
-    S.prev[k]=h[k-1];S.repairs++;refresh();
-    const ok2=links(actual());
-    if(ok2.every(Boolean))say($("tryFb"),t("Your copy looks consistent","نسختك تبدو متّسقة"),t(`You rewrote the later blocks. Each fix changed that block's fingerprint and broke the next link. Compare with other copies next.`,`أعدت كتابة الكتل اللاحقة. كل إصلاح غيّر بصمة تلك الكتلة وكسر الرابط اللي بعدها. قارن مع النسخ الأخرى الحين.`));
-    else say($("tryFb"),t(`You fixed Block ${k+1}'s link`,`أصلحت رابط الكتلة ${num(k+1)}`),t("But its new fingerprint broke the next link. Press again.","لكن بصمتها الجديدة كسرت الرابط اللي بعدها. اضغط مرة ثانية."),true);
-  }
-  else if(a==="compare"){
-    S.compared=true;refresh();
-    say($("tryFb"),t("The other copies do not match yours","النسخ الأخرى لا تتطابق مع نسختك"),t("The other copies still have the original chain, so your rewritten copy would be rejected. Hiding an edit means changing everyone's copy.","النسخ الأخرى ما زالت فيها السلسلة الأصلية، فنسختك المعاد كتابتها ستُرفض. إخفاء التعديل يعني تغيير نسخ الجميع."));
-  }
-  else if(a==="reset"){
-    fresh();S.pred=null;document.querySelectorAll("[data-act=pred]").forEach(x=>x.setAttribute("aria-pressed","false"));refresh();clearFb();
-  }
-  else if(a==="qa"){
-    document.querySelectorAll("[data-act=qa]").forEach(x=>{x.setAttribute("aria-pressed",String(x===el));x.disabled=true});
-    const F={
-      a:[t("Not quite","ليس تماماً"),t("A chain only shows a record was not changed later. A wrong number typed at the start stays wrong.","السلسلة تُظهر فقط أن السجل لم يتغيّر لاحقاً. الرقم الخاطئ عند الإدخال يبقى خاطئاً."),1],
-      b:[t("Correct!","صحيح!"),t("The chain protects the record after it is written. Whether 40 baskets really arrived depends on counting before entry.","السلسلة تحمي السجل بعد كتابته. أما وصول ٤٠ سلة فعلاً فيعتمد على العدّ قبل الإدخال."),0],
-      c:[t("Not quite","ليس تماماً"),t("More copies make a silent change harder. But a wrong number entered at the start is copied everywhere.","كثرة النسخ تصعّب التغيير الصامت. لكن الرقم الخاطئ عند الإدخال ينتشر في كل النسخ."),1]
-    }[v];
-    S.qok=v==="b";
-    say($("qFb"),F[0],F[1],F[2]);$("qRetry").hidden=S.qok;
-    refresh();
-  }
-  else if(a==="qretry"){
-    document.querySelectorAll("[data-act=qa]").forEach(x=>{x.setAttribute("aria-pressed","false");x.disabled=false});$("qFb").innerHTML="";$("qFb").className="fb";el.hidden=true;
-  }
-  else if(a==="rec"){
-    S.rok=v==="a";
-    document.querySelectorAll("[data-act=rec]").forEach(x=>x.setAttribute("aria-pressed",String(x===el)));
-    if(v==="a")say($("rFb"),t("Good choice","اختيار جيد"),t("A batch total shows deliveries without naming anyone.","مجموع الدفعة يُظهر التسليمات دون ذكر أي شخص."));
-    else say($("rFb"),t("This breaks the safeguard","هذا يكسر الضمانة"),t("Anyone with a copy would see this family's details, and the record is very hard to delete. Keep family data in a separate, protected system.","أي شخص يملك نسخة سيرى تفاصيل هذه العائلة، والسجل يصعب حذفه جداً. احفظ بيانات العائلات في نظام منفصل ومحمي."),true);
-    refresh();
-  }
-  else if(a==="botToggle"){ $("bot").hidden?openBot("menu"):closeBot(); }
-  else if(a==="botClose"){ closeBot(); }
-  else if(a==="tour"){
-    if(tourIdx>=TOUR.length)tourIdx=0;
-    openBot("tour");goTo(TOUR[tourIdx].go);
-  }
-  else if(a==="tnext"){
-    if(!TOUR[tourIdx].done())return;
-    if(tourIdx===TOUR.length-1){tourIdx=0;closeBot();goTo("finish");return}
-    tourIdx++;renderBot();goTo(TOUR[tourIdx].go);
-  }
-  else if(a==="tprev"){ if(tourIdx>0){tourIdx--;renderBot();goTo(TOUR[tourIdx].go)} }
-  else if(a==="tgo"){ goTo(TOUR[tourIdx].go) }
-  else if(a==="text"){ botText=v; openBot("text") }
-  else if(a==="menu"){ botMode="menu"; renderBot() }
-  else if(a==="sources"){ closeBot(); goTo("finish"); const d=document.querySelector("#finish details");d&&(d.open=true) }
-  else if(a==="restart"){ fresh();tourIdx=0;refresh();clearFb();document.querySelectorAll("[data-act=pred],[data-act=qa],[data-act=rec]").forEach(x=>{x.setAttribute("aria-pressed","false");x.disabled=false});$("qRetry").hidden=true;openBot("menu") }
-  else if(a==="eval"){
-    if(!EVAL_URL)e.preventDefault();
+  else if(cur===4&&a==="quiz"){
+    if(v==="b"){L.quiz=true;draw();showWin()}
+    else{L.qbad=true;L.qsay=v==="a"?"Not quite. If someone wrote the wrong number at the start, the chain keeps the wrong number safe too. Try again!":"Not quite. Copies stop later changes, but if the first number was wrong, every copy has the same mistake. Try again!";draw()}
   }
 });
 
-// ---- setup ----
-$("teamId").textContent=TEAM_ID;$("teamId2").textContent=TEAM_ID;
-if(EVAL_URL){const x=$("evalBtn"),y=$("evalFoot");[x,y].forEach(a=>{a.href=EVAL_URL;a.target="_blank";a.rel="noopener";a.classList.remove("off")})}
-// Hero mini-chain shows the real first three fingerprints
-document.querySelectorAll(".mini .fp[data-h]").forEach(el=>{
-  el.innerHTML='<span class="en">fingerprint</span><span class="ar">البصمة</span> <span dir="ltr">'+short(ORIG.hash[Number(el.dataset.h)])+"…</span>";
-});
-document.querySelectorAll(".mini i[data-h]").forEach(el=>{
-  el.textContent=short(ORIG.hash[Number(el.dataset.h[0])])+"…";
-});
-refresh();
-}
+// ---------- setup ----------
+$("teamId").textContent=TEAM_ID;
+if(EVAL_URL){var ev=$("evalBtn");ev.href=EVAL_URL;ev.target="_blank";ev.rel="noopener";ev.classList.remove("off")}
+else $("evalBtn").addEventListener("click",function(e){e.preventDefault();this.textContent="Evaluation link coming soon"});
+renderMap();
+})();
 </script>
 </body>
 </html>
