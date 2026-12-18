@@ -171,9 +171,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
       <ellipse cx="100" cy="69" rx="78" ry="18" fill="#8fd875"/>
       <circle cx="32" cy="68" r="3.5" fill="#ff8fb0" stroke="#2a1d47" stroke-width="1"/><circle cx="44" cy="68" r="3.5" fill="#fff" stroke="#2a1d47" stroke-width="1"/><circle cx="156" cy="68" r="3.5" fill="#f6cf57" stroke="#2a1d47" stroke-width="1"/><circle cx="166" cy="68" r="3.5" fill="#ff8fb0" stroke="#2a1d47" stroke-width="1"/>
     </symbol>
-    <symbol id="b6" viewBox="0 0 200 170"><g fill="#ffffff" stroke="#c9d8e6" stroke-width="3">
-      <circle cx="52" cy="92" r="26"/><circle cx="84" cy="104" r="30"/><circle cx="120" cy="104" r="30"/><circle cx="150" cy="90" r="26"/><ellipse cx="100" cy="80" rx="80" ry="22"/></g>
-      <ellipse cx="100" cy="76" rx="76" ry="18" fill="#eef6ff"/><ellipse cx="100" cy="72" rx="68" ry="13" fill="#fff"/></symbol>
+    <symbol id="b6" viewBox="0 0 200 170"></symbol>
   </defs>
 </svg>
 
@@ -553,7 +551,7 @@ function renderMap(){
   for(var j=0;j<N;j++){
     var st=done[j]?"done":(j===open?"open":"lock");
     var icon=done[j]?"★":(st==="lock"?"🔒":String(j+1));
-    html+='<button type="button" class="isl '+st+'" style="width:min('+SIZES[j]+'%,'+(SIZES[j]*3.8|0)+'px)" data-act="lvl" data-v="'+j+'" '+(st==="lock"?'disabled':'')+' aria-label="Island '+(j+1)+': '+LEVELS[j].name+(done[j]?" (done)":st==="lock"?" (locked)":"")+'"><span class="bob float f'+(j+1)+'"><svg viewBox="0 10 200 140" aria-hidden="true"><use href="#b'+j+'"/><use href="#'+LEVELS[j].d+'" transform="translate(17,12) scale(.83)"/></svg><span class="num">'+icon+'</span></span><span class="lbl">'+LEVELS[j].name+'</span><span class="sub">'+LEVELS[j].sub+'</span></button>';
+    html+='<button type="button" class="isl '+st+'" style="width:min('+SIZES[j]+'%,'+(SIZES[j]*3.8|0)+'px)" data-act="lvl" data-v="'+j+'" '+(st==="lock"?'disabled':'')+' aria-label="Island '+(j+1)+': '+LEVELS[j].name+(done[j]?" (done)":st==="lock"?" (locked)":"")+'"><span class="bob float f'+(j+1)+'"><svg viewBox="'+(j===N-1?'30 16 140 70':'0 10 200 140')+'" aria-hidden="true"><use href="#b'+j+'"/><use href="#'+LEVELS[j].d+'"'+(j===N-1?' width="200" height="170"':'')+' transform="translate(17,12) scale(.83)"/></svg><span class="num">'+icon+'</span></span><span class="lbl">'+LEVELS[j].name+'</span><span class="sub">'+LEVELS[j].sub+'</span></button>';
     if(j<N-1)html+=chainSvg(done[j],j===justDone);
   }
   $("map").innerHTML=html;
