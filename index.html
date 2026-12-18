@@ -40,9 +40,9 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="isl" viewBox="0 0 200 170">
-      <path d="M18 74 Q100 64 182 74 L156 112 Q126 150 100 166 Q74 150 44 112 Z" fill="#b5804f"/>
-      <path d="M100 76 L182 74 L156 112 Q126 150 100 166 Z" fill="#94613a"/>
-      <path d="M60 104 Q64 126 58 146 M136 108 Q132 128 140 142" stroke="#5fae55" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M18 74 Q100 64 182 74 Q182 108 158 124 Q130 140 100 140 Q70 140 42 124 Q18 108 18 74 Z" fill="#b5804f"/>
+      <path d="M100 76 L182 74 Q182 108 158 124 Q130 140 100 140 Z" fill="#94613a"/>
+      <path d="M58 104 Q62 120 56 136 M140 106 Q136 120 144 132" stroke="#5fae55" stroke-width="5" fill="none" stroke-linecap="round"/>
       <ellipse cx="100" cy="74" rx="86" ry="25" fill="#5fae55"/>
       <ellipse cx="100" cy="68" rx="80" ry="19" fill="#8fd875"/>
       <rect x="153" y="34" width="7" height="34" rx="3" fill="#94613a"/>
@@ -54,12 +54,12 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
       <path d="M74 46 L100 33 L126 46 L126 73 L100 86 L74 73 Z M100 59 L100 86 M74 46 L100 59 L126 46" fill="none" stroke="#2a1d47" stroke-width="3" stroke-linejoin="round"/>
     </symbol>
     <symbol id="base" viewBox="0 0 200 170">
-      <path d="M18 74 Q100 64 182 74 L156 112 Q126 150 100 166 Q74 150 44 112 Z" fill="#b5804f"/>
-      <path d="M100 76 L182 74 L156 112 Q126 150 100 166 Z" fill="#94613a"/>
-      <path d="M60 104 Q64 126 58 146 M136 108 Q132 128 140 142" stroke="#5fae55" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M18 74 Q100 64 182 74 Q182 108 158 124 Q130 140 100 140 Q70 140 42 124 Q18 108 18 74 Z" fill="#b5804f"/>
+      <path d="M100 76 L182 74 Q182 108 158 124 Q130 140 100 140 Z" fill="#94613a"/>
+      <path d="M58 104 Q62 120 56 136 M140 106 Q136 120 144 132" stroke="#5fae55" stroke-width="5" fill="none" stroke-linecap="round"/>
       <ellipse cx="100" cy="74" rx="86" ry="25" fill="#5fae55"/>
       <ellipse cx="100" cy="68" rx="80" ry="19" fill="#8fd875"/>
-      <rect x="163" y="40" width="6" height="28" rx="3" fill="#94613a"/><circle cx="166" cy="36" r="13" fill="#4f9f52"/>
+      <circle cx="166" cy="64" r="8" fill="#4f9f52"/><circle cx="157" cy="68" r="6" fill="#5fae55"/>
       <circle cx="34" cy="64" r="8" fill="#4f9f52"/><circle cx="43" cy="68" r="6" fill="#5fae55"/>
     </symbol>
     <symbol id="d0" viewBox="0 0 200 170"><g stroke="#2a1d47" stroke-width="3" stroke-linejoin="round">
@@ -139,11 +139,11 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
 .isl.lock .lbl{color:var(--mute)}
 .isl .bob{display:block;position:relative}
 .isl svg{display:block;width:100%;height:auto}
-.isl .num{position:absolute;top:4%;left:2%;width:46px;height:46px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;background:#fff;box-shadow:0 3px 0 var(--ink)}
+.isl .num{position:absolute;top:22%;left:2%;width:46px;height:46px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;background:#fff;box-shadow:0 3px 0 var(--ink)}
 .isl .lbl{display:inline-block;margin-top:-6px;background:#fff;border:4px solid var(--ink);border-radius:999px;padding:2px 14px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(15px,4vw,18px);line-height:1.3;box-shadow:0 4px 0 var(--ink)}
 .isl.done .num{background:var(--teal);color:#fff}
 .isl.open .num,.isl.open .lbl{background:var(--yel)}
-.isl.lock .bob{opacity:.55}
+.isl.lock .bob{opacity:.75}
 .isl.lock{cursor:not-allowed}
 .isl.lock .num{background:#e8e1d4}
 .isl:focus-visible .lbl{outline:4px solid var(--pink);outline-offset:3px}
@@ -399,7 +399,7 @@ function renderMap(){
   for(var j=0;j<5;j++){
     var st=done[j]?"done":(j===open?"open":"lock");
     var icon=done[j]?"★":(st==="lock"?"🔒":String(j+1));
-    html+='<button type="button" class="isl '+st+'" data-act="lvl" data-v="'+j+'" '+(st==="lock"?'disabled':'')+' aria-label="Island '+(j+1)+': '+LEVELS[j].name+(done[j]?" (done)":st==="lock"?" (locked)":"")+'"><span class="bob float f'+(j+1)+'"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#base"/><use href="#d'+j+'"/></svg><span class="num">'+icon+'</span></span><span class="lbl">'+LEVELS[j].name+'</span></button>';
+    html+='<button type="button" class="isl '+st+'" data-act="lvl" data-v="'+j+'" '+(st==="lock"?'disabled':'')+' aria-label="Island '+(j+1)+': '+LEVELS[j].name+(done[j]?" (done)":st==="lock"?" (locked)":"")+'"><span class="bob float f'+(j+1)+'"><svg viewBox="0 -34 200 180" aria-hidden="true"><use href="#base"/><use href="#d'+j+'" transform="translate(-50,-26) scale(1.5)"/></svg><span class="num">'+icon+'</span></span><span class="lbl">'+LEVELS[j].name+'</span></button>';
     if(j<4)html+=chainSvg(done[j],j===justDone);
   }
   $("map").innerHTML=html;
