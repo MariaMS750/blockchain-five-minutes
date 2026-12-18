@@ -37,70 +37,109 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="isl" viewBox="0 0 200 170">
+      <path d="M18 74 Q100 64 182 74 L156 112 Q126 150 100 166 Q74 150 44 112 Z" fill="#b5804f"/>
+      <path d="M100 76 L182 74 L156 112 Q126 150 100 166 Z" fill="#94613a"/>
+      <path d="M60 104 Q64 126 58 146 M136 108 Q132 128 140 142" stroke="#5fae55" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="74" rx="86" ry="25" fill="#5fae55"/>
+      <ellipse cx="100" cy="68" rx="80" ry="19" fill="#8fd875"/>
+      <rect x="153" y="34" width="7" height="34" rx="3" fill="#94613a"/>
+      <circle cx="156" cy="30" r="17" fill="#4f9f52"/><circle cx="144" cy="40" r="12" fill="#5fae55"/>
+      <circle cx="42" cy="62" r="9" fill="#4f9f52"/><circle cx="52" cy="66" r="7" fill="#5fae55"/>
+      <polygon points="74,46 100,33 126,46 100,59" fill="var(--c1,#d8f3fb)"/>
+      <polygon points="74,46 100,59 100,86 74,73" fill="var(--c2,#9fdcef)"/>
+      <polygon points="100,59 126,46 126,73 100,86" fill="var(--c3,#6cbcd8)"/>
+      <path d="M74 46 L100 33 L126 46 L126 73 L100 86 L74 73 Z M100 59 L100 86 M74 46 L100 59 L126 46" fill="none" stroke="#2a1d47" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
 <style>
-.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:4px solid var(--ink)}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:5px solid var(--ink)}
 .top .wrap{display:flex;align-items:center;gap:10px;padding:10px 16px}
-.logo{display:flex;align-items:center;gap:8px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;flex:1}
-.logo i{display:inline-block;width:18px;height:18px;border-radius:50%;border:4px solid var(--ink)}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(18px,4.6vw,24px);flex:1;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.logo i{display:inline-block;width:20px;height:20px;border-radius:50%;border:4px solid var(--ink)}
 .logo b{color:var(--pink)}
 .score{border:4px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:900;background:#fff;white-space:nowrap}
+.hbot{min-height:48px;width:58px;padding:0;background:var(--teal);border-radius:18px;display:grid;place-items:center}
+.hbot svg{width:34px;height:34px}
+@media(max-width:440px){.logo i{display:none}.logo{font-size:17px}.score{padding:4px 10px}}
 </style>
 <header class="top">
   <div class="wrap">
-    <div class="logo"><i style="background:var(--pink)"></i><i style="background:var(--yel);margin-left:-12px"></i><i style="background:var(--teal);margin-left:-12px"></i><span>Chain <b>Adventure</b></span></div>
+    <div class="logo"><i style="background:var(--pink)"></i><i style="background:var(--yel);margin-left:-12px"></i><i style="background:var(--teal);margin-left:-12px"></i><span>Chain<b>Adventure</b></span></div>
     <div class="score" id="score" aria-live="polite">★ 0/5</div>
+    <button class="hbot" type="button" data-act="chat" aria-label="Ask Blip the robot"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="16" width="68" height="54" rx="20" fill="#fff" stroke="#2a1d47" stroke-width="7"/><rect x="28" y="30" width="44" height="26" rx="10" fill="#2a1d47"/><rect x="38" y="37" width="8" height="11" rx="2" fill="#f6cf57"/><rect x="55" y="37" width="8" height="11" rx="2" fill="#f6cf57"/><rect x="32" y="74" width="36" height="20" rx="9" fill="#fff" stroke="#2a1d47" stroke-width="7"/></svg></button>
   </div>
 </header>
 
 <main>
 <style>
-.hero{background:var(--sky);border-bottom:4px solid var(--ink);padding:28px 0 32px;position:relative;overflow:hidden}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#7fcfe6,#b5e6f3);border-bottom:5px solid var(--ink);padding:34px 0 40px}
+.scene{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
 .hero .wrap{position:relative;z-index:1}
-.hero p{font-size:20px;max-width:34ch}
-.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.85}
-.c1{width:120px;height:40px;top:22px;right:6%}
-.c2{width:80px;height:28px;top:110px;right:24%}
-.c3{width:140px;height:44px;bottom:18px;right:-30px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.map{position:relative;padding:28px 0 20px}
-.stop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;margin:0 auto;max-width:360px}
-.node{flex:none;width:92px;height:92px;border-radius:50%;border:5px solid var(--ink);background:#e8e1d4;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:34px;box-shadow:0 6px 0 var(--ink);padding:0}
-.node.open{background:var(--yel);animation:bob 1.6s ease-in-out infinite}
-.node.done{background:var(--teal);color:#fff}
-.node.lock{color:#9c92ad}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.stop .t b{display:block;font-family:"Baloo 2",sans-serif;font-size:21px;line-height:1.1}
-.stop .t span{font-size:15px;color:var(--mute)}
-.links{display:flex;flex-direction:column;align-items:center;margin:0 auto;padding:6px 0}
-.lnk{width:26px;height:38px;border:6px solid #cfc6b8;border-radius:14px;margin:-6px 0}
-.lnk:nth-child(even){width:14px;height:34px;border-width:5px}
-.links.on .lnk{border-color:var(--ink)}
-.links.on .lnk:nth-child(odd){border-color:var(--pink)}
-.links.on .lnk:nth-child(even){border-color:var(--yel);box-shadow:0 0 0 2px var(--ink)}
-.links.grow .lnk{animation:pop .5s ease-out both}
-.links.grow .lnk:nth-child(2){animation-delay:.15s}.links.grow .lnk:nth-child(3){animation-delay:.3s}.links.grow .lnk:nth-child(4){animation-delay:.45s}
-@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.badge{display:inline-block;background:var(--yel);border:4px solid var(--ink);border-radius:999px;padding:6px 18px;font-family:"Baloo 2",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(14px,3.6vw,18px);box-shadow:0 5px 0 var(--ink);margin-bottom:18px}
+.hero h1{font-size:clamp(36px,8.4vw,60px);text-shadow:0 3px 0 #fff,0 -2px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff;max-width:14ch}
+.hero p{font-size:clamp(18px,4.4vw,22px);max-width:30ch;text-shadow:0 1px 0 #fff8}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.btns button{text-transform:uppercase;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;padding:12px 26px;min-height:56px}
+.float{animation:float 5s ease-in-out infinite alternate}
+.f2{animation-duration:6s;animation-delay:-2s}.f3{animation-duration:5.5s;animation-delay:-4s}.f4{animation-duration:6.5s;animation-delay:-1s}.f5{animation-duration:5.2s;animation-delay:-3s}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.dots{background-color:var(--bg);background-image:radial-gradient(#e6dcc6 2.5px,transparent 3px);background-size:28px 28px}
+.mtitle{text-align:center;padding-top:26px}
+.mtitle h2{text-transform:uppercase;margin:0}
+.mtitle p{color:var(--mute);margin:0}
+.map{position:relative;width:100%;max-width:520px;margin:70px auto 130px;aspect-ratio:4/7}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.isl{position:absolute;width:46%;transform:translate(-50%,-50%);background:none;border:0;box-shadow:none;padding:0;min-height:0;border-radius:0}
+.isl:active{transform:translate(-50%,-50%)}
+.isl .bob{display:block}
+.isl svg{display:block;width:100%;height:auto;overflow:visible}
+.isl .num{position:absolute;top:2%;left:4%;width:44px;height:44px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;background:#fff;box-shadow:0 3px 0 var(--ink)}
+.isl .lbl{display:inline-block;margin-top:-4px;background:#fff;border:4px solid var(--ink);border-radius:999px;padding:2px 12px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(14px,3.6vw,17px);line-height:1.3;box-shadow:0 4px 0 var(--ink);max-width:100%}
+.isl.done .num{background:var(--teal);color:#fff}
+.isl.open .num{background:var(--yel)}
+.isl.open .lbl{background:var(--yel)}
+.isl.lock{opacity:.55;cursor:not-allowed}
+.isl.lock .num{background:#e8e1d4}
+.isl:focus-visible .lbl{outline:4px solid var(--pink);outline-offset:3px}
 .trophy{margin:16px 0 0;background:var(--yel);border:4px solid var(--ink);border-radius:24px;padding:18px;box-shadow:0 6px 0 var(--ink)}
-.mapfoot{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 40px}
+.mapfoot{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px 0 40px}
+.chainOn{animation:draw 1s ease-out both}
+@keyframes draw{from{stroke-dashoffset:120;opacity:0}to{stroke-dashoffset:0;opacity:1}}
 </style>
 <section id="home">
   <div class="hero">
-    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+    <svg class="scene" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke-width="7" opacity=".8"><path d="M250 200 A70 70 0 0 1 390 200" stroke="#ff8fb0"/><path d="M257 200 A63 63 0 0 1 383 200" stroke="#f6cf57"/><path d="M264 200 A56 56 0 0 1 376 200" stroke="#8fd875"/><path d="M271 200 A49 49 0 0 1 369 200" stroke="#7fc8f0"/></g>
+      <g fill="#fff"><ellipse cx="60" cy="40" rx="40" ry="13"/><ellipse cx="330" cy="70" rx="46" ry="15"/><ellipse cx="200" cy="300" rx="70" ry="18"/></g>
+      <g stroke="#2a1d47" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round" fill="none"><path d="M120 120 L215 150"/><path d="M250 170 L160 240"/></g>
+      <g class="float"><use href="#isl" x="40" y="70" width="140" height="120" style="--c1:#d8f3fb;--c2:#9fdcef;--c3:#6cbcd8"/></g>
+      <g class="float f2"><use href="#isl" x="190" y="100" width="150" height="128" style="--c1:#ffe08a;--c2:#f6cf57;--c3:#d9a92b"/></g>
+      <g class="float f3"><use href="#isl" x="80" y="200" width="130" height="110" style="--c1:#ffc2dc;--c2:#ff8fb0;--c3:#e85a9b"/></g>
+    </svg>
     <div class="wrap">
-      <h1>How does a blockchain work?</h1>
-      <p>Play 5 tiny levels. Each one adds a new link to your chain!</p>
+      <div class="badge">★ A game for curious kids ★</div>
+      <h1>Learn how blockchain works, one block at a time!</h1>
+      <p>Hop across 5 floating islands. Each one you finish adds a new link to your chain.</p>
       <div class="btns">
-        <button class="pink" type="button" data-act="play">▶ Play</button>
+        <button class="pink" type="button" data-act="play">▶ Start the quest</button>
         <button class="yel" type="button" data-act="chat">Ask Blip</button>
       </div>
     </div>
   </div>
-  <div class="wrap">
-    <div class="map" id="map" aria-label="Level map"></div>
-    <div id="trophy"></div>
-    <div class="mapfoot">
-      <button type="button" data-act="grown">For grown-ups</button>
-      <button type="button" data-act="resetAll">Start over</button>
+  <div class="dots">
+    <div class="wrap">
+      <div class="mtitle"><h2>Quest map</h2><p>Finish an island to light up its chain.</p></div>
+      <div class="map" id="map" aria-label="Quest map"></div>
+      <div id="trophy"></div>
+      <div class="mapfoot">
+        <button type="button" data-act="grown">For grown-ups</button>
+        <button type="button" data-act="resetAll">Start over</button>
+      </div>
     </div>
   </div>
 </section>
@@ -308,19 +347,22 @@ function nextOpen(){for(var i=0;i<5;i++)if(!done[i])return i;return 4}
 // ---------- screens ----------
 function show(id){["home","level","grown"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo(0,0)}
 
+var POS=[[31,8],[68,28],[32,48],[68,68],[34,88]];
+var COLS=[["#d8f3fb","#9fdcef","#6cbcd8"],["#ffe08a","#f6cf57","#d9a92b"],["#ffc2dc","#ff8fb0","#e85a9b"],["#c9f0e8","#5bbfae","#3a9a8a"],["#e6d8ff","#b89cf0","#8a6bd0"]];
 function renderMap(){
   $("score").textContent="★ "+count()+"/5";
-  var html="",open=nextOpen();
-  for(var i=0;i<5;i++){
-    var st=done[i]?"done":(i===open?"open":"lock");
-    var icon=done[i]?"★":(st==="lock"?"🔒":String(i+1));
-    html+='<div class="stop"><button type="button" class="node '+st+'" data-act="lvl" data-v="'+i+'" '+(st==="lock"?'disabled':'')+' aria-label="Level '+(i+1)+': '+LEVELS[i].name+(done[i]?" (done)":st==="lock"?" (locked)":"")+'">'+icon+'</button><div class="t"><b>'+(i+1)+'. '+LEVELS[i].name+'</b><span>'+LEVELS[i].sub+'</span></div></div>';
-    if(i<4){
-      var on=done[i],grow=(i===justDone);
-      html+='<div class="links'+(i%2===1?' r':'')+(on?' on':'')+(grow?' grow':'')+'" aria-hidden="true"><span class="lnk"></span><span class="lnk"></span><span class="lnk"></span><span class="lnk"></span></div>';
-    }
+  var open=nextOpen(),lines="",isl="";
+  for(var i=0;i<4;i++){
+    var x1=POS[i][0]*4,y1=POS[i][1]*7,x2=POS[i+1][0]*4,y2=POS[i+1][1]*7,on=done[i],anim=(i===justDone)?' class="chainOn"':'';
+    if(on)lines+='<g'+anim+' stroke-dasharray="22 12" stroke-linecap="round" fill="none"><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#2a1d47" stroke-width="15"/><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#e85a9b" stroke-width="7"/></g><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#f6cf57" stroke-width="5" stroke-dasharray="10 24" stroke-dashoffset="-16" stroke-linecap="round"/>';
+    else lines+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#c9bfae" stroke-width="7" stroke-dasharray="14 12" stroke-linecap="round"/>';
   }
-  $("map").innerHTML=html;
+  for(var j=0;j<5;j++){
+    var st=done[j]?"done":(j===open?"open":"lock"),c=st==="lock"?["#eee8dc","#d4cbbb","#b9ae9b"]:COLS[j];
+    var icon=done[j]?"★":(st==="lock"?"🔒":String(j+1));
+    isl+='<button type="button" class="isl '+st+'" data-act="lvl" data-v="'+j+'" style="left:'+POS[j][0]+'%;top:'+POS[j][1]+'%" '+(st==="lock"?'disabled':'')+' aria-label="Island '+(j+1)+': '+LEVELS[j].name+(done[j]?" (done)":st==="lock"?" (locked)":"")+'"><span class="bob float f'+(j+1)+'"><svg viewBox="0 0 200 170"><use href="#isl" style="--c1:'+c[0]+';--c2:'+c[1]+';--c3:'+c[2]+'"/></svg><span class="num">'+icon+'</span><span class="lbl">'+LEVELS[j].name+'</span></span></button>';
+  }
+  $("map").innerHTML='<svg viewBox="0 0 400 700" aria-hidden="true">'+lines+'</svg>'+isl;
   $("trophy").innerHTML=count()===5?'<div class="trophy"><h2>You are a Chain Master! ★</h2><p>You built a full chain. You learned: blocks hold records, fingerprints change when data changes, links show changes, and many copies keep everyone honest.</p></div>':"";
   justDone=-1;
 }
@@ -476,7 +518,7 @@ document.addEventListener("click",function(e){
   else if(a==="map"){show("home");renderMap()}
   else if(a==="grown"){show("grown")}
   else if(a==="resetAll"){done=[false,false,false,false,false];save();renderMap()}
-  else if(a==="finish"){done[cur]=true;justDone=cur<4?cur:-1;save();show("home");renderMap();var m=$("map").querySelectorAll(".links")[cur];if(m)m.scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(a==="finish"){done[cur]=true;justDone=cur<4?cur:-1;save();show("home");renderMap();var m=$("map").querySelectorAll(".isl")[Math.min(cur+1,4)];if(m)m.scrollIntoView({behavior:"smooth",block:"center"})}
   else if(a==="chat"){chatOpen?closeChat():openChat()}
   else if(a==="chatClose"){closeChat()}
   else if(a==="chip"){ask(el.textContent)}
