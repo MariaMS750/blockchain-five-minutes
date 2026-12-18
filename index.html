@@ -16,7 +16,7 @@
    LAYOUT one column; map is a zigzag path, levels open full width with goal, puzzle, feedback */
 :root{--bg:#fdf5e4;--ink:#2a1d47;--mute:#5b4f73;--pink:#e85a9b;--yel:#f6cf57;--teal:#5bbfae;--sky:#9fdcef;--red:#d92b5c;--white:#fff}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
+html,body{margin:0;overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0 0 .4em}
 h1{font-size:clamp(34px,7vw,52px);font-weight:800}
@@ -53,6 +53,47 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
       <polygon points="100,59 126,46 126,73 100,86" fill="var(--c3,#6cbcd8)"/>
       <path d="M74 46 L100 33 L126 46 L126 73 L100 86 L74 73 Z M100 59 L100 86 M74 46 L100 59 L126 46" fill="none" stroke="#2a1d47" stroke-width="3" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="base" viewBox="0 0 200 170">
+      <path d="M18 74 Q100 64 182 74 L156 112 Q126 150 100 166 Q74 150 44 112 Z" fill="#b5804f"/>
+      <path d="M100 76 L182 74 L156 112 Q126 150 100 166 Z" fill="#94613a"/>
+      <path d="M60 104 Q64 126 58 146 M136 108 Q132 128 140 142" stroke="#5fae55" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="74" rx="86" ry="25" fill="#5fae55"/>
+      <ellipse cx="100" cy="68" rx="80" ry="19" fill="#8fd875"/>
+      <rect x="163" y="40" width="6" height="28" rx="3" fill="#94613a"/><circle cx="166" cy="36" r="13" fill="#4f9f52"/>
+      <circle cx="34" cy="64" r="8" fill="#4f9f52"/><circle cx="43" cy="68" r="6" fill="#5fae55"/>
+    </symbol>
+    <symbol id="d0" viewBox="0 0 200 170"><g stroke="#2a1d47" stroke-width="3" stroke-linejoin="round">
+      <rect x="80" y="20" width="22" height="30" rx="2" fill="#fff" transform="rotate(-12 91 35)"/>
+      <rect x="100" y="18" width="22" height="30" rx="2" fill="#fff" transform="rotate(10 111 33)"/>
+      <path d="M85 30h12M86 36h10M105 28h12M104 34h10" transform="rotate(0)"/>
+      <rect x="66" y="42" width="68" height="34" rx="4" fill="#e0a95e"/>
+      <path d="M66 54h68" fill="none"/><rect x="92" y="50" width="16" height="9" rx="2" fill="#f6cf57"/>
+    </g></symbol>
+    <symbol id="d1" viewBox="0 0 200 170"><g stroke="#2a1d47" stroke-width="3">
+      <rect x="96" y="50" width="8" height="26" rx="2" fill="#94613a"/>
+      <circle cx="100" cy="34" r="25" fill="#fff"/>
+      <g fill="none" stroke="#e85a9b" stroke-width="3" stroke-linecap="round">
+        <path d="M88 44 Q86 24 100 22 Q114 24 112 40"/><path d="M93 46 Q91 29 100 28 Q108 30 107 42"/><path d="M98 48 Q96 36 100 34 Q103 36 102 46"/><path d="M83 38 Q82 18 100 16 Q117 18 117 34"/>
+      </g>
+    </g></symbol>
+    <symbol id="d2" viewBox="0 0 200 170"><g fill="none" stroke-linecap="round">
+      <ellipse cx="72" cy="56" rx="17" ry="11" stroke="#2a1d47" stroke-width="10"/><ellipse cx="72" cy="56" rx="17" ry="11" stroke="#e85a9b" stroke-width="5"/>
+      <ellipse cx="100" cy="52" rx="9" ry="16" stroke="#2a1d47" stroke-width="10"/><ellipse cx="100" cy="52" rx="9" ry="16" stroke="#f6cf57" stroke-width="5"/>
+      <ellipse cx="128" cy="56" rx="17" ry="11" stroke="#2a1d47" stroke-width="10"/><ellipse cx="128" cy="56" rx="17" ry="11" stroke="#e85a9b" stroke-width="5"/>
+    </g></symbol>
+    <symbol id="d3" viewBox="0 0 200 170"><g stroke="#2a1d47" stroke-width="3" stroke-linejoin="round">
+      <path d="M70 60 Q46 58 52 36 Q60 46 74 50 Z" fill="#f08a3c"/><path d="M52 36 Q50 30 56 28 Q58 38 60 42 Z" fill="#fff"/>
+      <ellipse cx="94" cy="58" rx="26" ry="15" fill="#f08a3c"/>
+      <rect x="80" y="66" width="7" height="12" rx="3" fill="#2a1d47"/><rect x="104" y="66" width="7" height="12" rx="3" fill="#2a1d47"/>
+      <path d="M110 30 L116 16 L122 28 L130 16 L134 32 Q142 42 132 50 Q122 56 112 50 Q104 42 110 30 Z" fill="#f08a3c"/>
+      <path d="M132 50 Q140 48 144 42 Q136 40 130 42 Z" fill="#fff"/>
+      <circle cx="126" cy="36" r="2.5" fill="#2a1d47" stroke="none"/><circle cx="144" cy="42" r="3" fill="#2a1d47" stroke="none"/>
+    </g></symbol>
+    <symbol id="d4" viewBox="0 0 200 170"><g stroke="#2a1d47" stroke-width="3" stroke-linejoin="round">
+      <rect x="58" y="34" width="20" height="40" rx="3" fill="#5bbfae"/><rect x="82" y="30" width="20" height="44" rx="3" fill="#5bbfae"/>
+      <rect x="106" y="34" width="20" height="40" rx="3" fill="#e85a9b" transform="rotate(8 116 54)"/><rect x="128" y="32" width="20" height="42" rx="3" fill="#5bbfae"/>
+      <path d="M62 44h12M86 40h12M132 42h12M110 44h12" transform="rotate(0)"/>
+    </g></symbol>
   </defs>
 </svg>
 
@@ -87,29 +128,30 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
 .btns button{text-transform:uppercase;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;padding:12px 26px;min-height:56px}
 .float{animation:float 5s ease-in-out infinite alternate}
 .f2{animation-duration:6s;animation-delay:-2s}.f3{animation-duration:5.5s;animation-delay:-4s}.f4{animation-duration:6.5s;animation-delay:-1s}.f5{animation-duration:5.2s;animation-delay:-3s}
-@keyframes float{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-5px)}}
 .dots{background-color:var(--bg);background-image:radial-gradient(#e6dcc6 2.5px,transparent 3px);background-size:28px 28px}
 .mtitle{text-align:center;padding-top:26px}
 .mtitle h2{text-transform:uppercase;margin:0}
 .mtitle p{color:var(--mute);margin:0}
-.map{position:relative;width:100%;max-width:520px;margin:70px auto 130px;aspect-ratio:4/7}
-.map>svg{position:absolute;inset:0;width:100%;height:100%}
-.isl{position:absolute;width:46%;transform:translate(-50%,-50%);background:none;border:0;box-shadow:none;padding:0;min-height:0;border-radius:0}
-.isl:active{transform:translate(-50%,-50%)}
-.isl .bob{display:block}
-.isl svg{display:block;width:100%;height:auto;overflow:visible}
-.isl .num{position:absolute;top:2%;left:4%;width:44px;height:44px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;background:#fff;box-shadow:0 3px 0 var(--ink)}
-.isl .lbl{display:inline-block;margin-top:-4px;background:#fff;border:4px solid var(--ink);border-radius:999px;padding:2px 12px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(14px,3.6vw,17px);line-height:1.3;box-shadow:0 4px 0 var(--ink);max-width:100%}
+.map{display:flex;flex-direction:column;align-items:center;margin:18px auto 30px;max-width:520px}
+.isl{position:relative;display:block;width:min(78%,300px);margin:0 auto;background:none!important;border:0!important;box-shadow:none!important;padding:0;min-height:0;border-radius:0;transform:none!important;text-align:center;opacity:1}
+.isl[disabled]{box-shadow:none!important;transform:none!important;opacity:1}
+.isl.lock .lbl{color:var(--mute)}
+.isl .bob{display:block;position:relative}
+.isl svg{display:block;width:100%;height:auto}
+.isl .num{position:absolute;top:4%;left:2%;width:46px;height:46px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;background:#fff;box-shadow:0 3px 0 var(--ink)}
+.isl .lbl{display:inline-block;margin-top:-6px;background:#fff;border:4px solid var(--ink);border-radius:999px;padding:2px 14px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(15px,4vw,18px);line-height:1.3;box-shadow:0 4px 0 var(--ink)}
 .isl.done .num{background:var(--teal);color:#fff}
-.isl.open .num{background:var(--yel)}
-.isl.open .lbl{background:var(--yel)}
-.isl.lock{opacity:.55;cursor:not-allowed}
+.isl.open .num,.isl.open .lbl{background:var(--yel)}
+.isl.lock .bob{opacity:.55}
+.isl.lock{cursor:not-allowed}
 .isl.lock .num{background:#e8e1d4}
 .isl:focus-visible .lbl{outline:4px solid var(--pink);outline-offset:3px}
+.vchain{display:block;width:44px;height:84px;margin:6px auto}
 .trophy{margin:16px 0 0;background:var(--yel);border:4px solid var(--ink);border-radius:24px;padding:18px;box-shadow:0 6px 0 var(--ink)}
 .mapfoot{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px 0 40px}
 .chainOn{animation:draw 1s ease-out both}
-@keyframes draw{from{stroke-dashoffset:120;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+@keyframes draw{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.2)}100%{transform:scale(1)}}
 </style>
 <section id="home">
   <div class="hero">
@@ -347,22 +389,20 @@ function nextOpen(){for(var i=0;i<5;i++)if(!done[i])return i;return 4}
 // ---------- screens ----------
 function show(id){["home","level","grown"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo(0,0)}
 
-var POS=[[31,8],[68,28],[32,48],[68,68],[34,88]];
-var COLS=[["#d8f3fb","#9fdcef","#6cbcd8"],["#ffe08a","#f6cf57","#d9a92b"],["#ffc2dc","#ff8fb0","#e85a9b"],["#c9f0e8","#5bbfae","#3a9a8a"],["#e6d8ff","#b89cf0","#8a6bd0"]];
+function chainSvg(on,grow){
+  if(!on)return '<svg class="vchain" viewBox="0 0 44 84" aria-hidden="true"><g fill="none" stroke="#c9bfae" stroke-width="6" stroke-dasharray="8 7"><ellipse cx="22" cy="16" rx="10" ry="14"/><ellipse cx="22" cy="42" rx="6" ry="14"/><ellipse cx="22" cy="68" rx="10" ry="14"/></g></svg>';
+  return '<svg class="vchain'+(grow?' chainOn':'')+'" viewBox="0 0 44 84" aria-hidden="true"><g fill="none"><ellipse cx="22" cy="16" rx="10" ry="14" stroke="#2a1d47" stroke-width="10"/><ellipse cx="22" cy="16" rx="10" ry="14" stroke="#e85a9b" stroke-width="5"/><ellipse cx="22" cy="68" rx="10" ry="14" stroke="#2a1d47" stroke-width="10"/><ellipse cx="22" cy="68" rx="10" ry="14" stroke="#e85a9b" stroke-width="5"/><ellipse cx="22" cy="42" rx="6" ry="15" stroke="#2a1d47" stroke-width="10"/><ellipse cx="22" cy="42" rx="6" ry="15" stroke="#f6cf57" stroke-width="5"/></g></svg>';
+}
 function renderMap(){
   $("score").textContent="★ "+count()+"/5";
-  var open=nextOpen(),lines="",isl="";
-  for(var i=0;i<4;i++){
-    var x1=POS[i][0]*4,y1=POS[i][1]*7,x2=POS[i+1][0]*4,y2=POS[i+1][1]*7,on=done[i],anim=(i===justDone)?' class="chainOn"':'';
-    if(on)lines+='<g'+anim+' stroke-dasharray="22 12" stroke-linecap="round" fill="none"><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#2a1d47" stroke-width="15"/><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#e85a9b" stroke-width="7"/></g><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#f6cf57" stroke-width="5" stroke-dasharray="10 24" stroke-dashoffset="-16" stroke-linecap="round"/>';
-    else lines+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#c9bfae" stroke-width="7" stroke-dasharray="14 12" stroke-linecap="round"/>';
-  }
+  var open=nextOpen(),html="";
   for(var j=0;j<5;j++){
-    var st=done[j]?"done":(j===open?"open":"lock"),c=st==="lock"?["#eee8dc","#d4cbbb","#b9ae9b"]:COLS[j];
+    var st=done[j]?"done":(j===open?"open":"lock");
     var icon=done[j]?"★":(st==="lock"?"🔒":String(j+1));
-    isl+='<button type="button" class="isl '+st+'" data-act="lvl" data-v="'+j+'" style="left:'+POS[j][0]+'%;top:'+POS[j][1]+'%" '+(st==="lock"?'disabled':'')+' aria-label="Island '+(j+1)+': '+LEVELS[j].name+(done[j]?" (done)":st==="lock"?" (locked)":"")+'"><span class="bob float f'+(j+1)+'"><svg viewBox="0 0 200 170"><use href="#isl" style="--c1:'+c[0]+';--c2:'+c[1]+';--c3:'+c[2]+'"/></svg><span class="num">'+icon+'</span><span class="lbl">'+LEVELS[j].name+'</span></span></button>';
+    html+='<button type="button" class="isl '+st+'" data-act="lvl" data-v="'+j+'" '+(st==="lock"?'disabled':'')+' aria-label="Island '+(j+1)+': '+LEVELS[j].name+(done[j]?" (done)":st==="lock"?" (locked)":"")+'"><span class="bob float f'+(j+1)+'"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#base"/><use href="#d'+j+'"/></svg><span class="num">'+icon+'</span></span><span class="lbl">'+LEVELS[j].name+'</span></button>';
+    if(j<4)html+=chainSvg(done[j],j===justDone);
   }
-  $("map").innerHTML='<svg viewBox="0 0 400 700" aria-hidden="true">'+lines+'</svg>'+isl;
+  $("map").innerHTML=html;
   $("trophy").innerHTML=count()===5?'<div class="trophy"><h2>You are a Chain Master! ★</h2><p>You built a full chain. You learned: blocks hold records, fingerprints change when data changes, links show changes, and many copies keep everyone honest.</p></div>':"";
   justDone=-1;
 }
