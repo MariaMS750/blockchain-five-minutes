@@ -112,7 +112,6 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
   <div class="wrap">
     <div class="logo"><i style="background:var(--pink)"></i><i style="background:var(--yel);margin-left:-12px"></i><i style="background:var(--teal);margin-left:-12px"></i><span>Chain<b>Adventure</b></span></div>
     <div class="score" id="score" aria-live="polite">★ 0/5</div>
-    <button class="hbot" type="button" data-act="chat" aria-label="Ask Blip the robot"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="16" width="68" height="54" rx="20" fill="#fff" stroke="#2a1d47" stroke-width="7"/><rect x="28" y="30" width="44" height="26" rx="10" fill="#2a1d47"/><rect x="38" y="37" width="8" height="11" rx="2" fill="#f6cf57"/><rect x="55" y="37" width="8" height="11" rx="2" fill="#f6cf57"/><rect x="32" y="74" width="36" height="20" rx="9" fill="#fff" stroke="#2a1d47" stroke-width="7"/></svg></button>
   </div>
 </header>
 
@@ -139,8 +138,9 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
 .isl.lock .lbl{color:var(--mute)}
 .isl .bob{display:block;position:relative}
 .isl svg{display:block;width:100%;height:auto}
-.isl .num{position:absolute;top:22%;left:2%;width:46px;height:46px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;background:#fff;box-shadow:0 3px 0 var(--ink)}
+.isl .num{position:absolute;top:4%;left:2%;width:46px;height:46px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;background:#fff;box-shadow:0 3px 0 var(--ink)}
 .isl .lbl{display:inline-block;margin-top:-6px;background:#fff;border:4px solid var(--ink);border-radius:999px;padding:2px 14px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(15px,4vw,18px);line-height:1.3;box-shadow:0 4px 0 var(--ink)}
+.isl .sub{display:block;margin-top:6px;font-size:15px;font-weight:700;color:var(--mute)}
 .isl.done .num{background:var(--teal);color:#fff}
 .isl.open .num,.isl.open .lbl{background:var(--yel)}
 .isl.lock .bob{opacity:.75}
@@ -383,11 +383,11 @@ var GOOD=chainOf(RECS.concat(["Sam gave 3 cars"]));
 
 // ---------- progress ----------
 var LEVELS=[
-  {name:"Pack a block",sub:"A block is a box of records"},
-  {name:"Magic fingerprint",sub:"Change a word, see what happens"},
-  {name:"Link the chain",sub:"Join blocks in the right order"},
-  {name:"Catch Sneaky Fox",sub:"Find the block that was changed"},
-  {name:"Friends keep copies",sub:"Spot the copy that is different"}
+  {name:"Pack a block",sub:"A box full of records"},
+  {name:"Magic fingerprint",sub:"Each record gets a fingerprint"},
+  {name:"Link the chain",sub:"Blocks join like a chain"},
+  {name:"Catch Sneaky Fox",sub:"Find what the fox changed"},
+  {name:"Friends keep copies",sub:"Friends keep the same copy"}
 ];
 var done=[false,false,false,false,false],justDone=-1,cur=0,L={};
 try{var saved=JSON.parse(localStorage.getItem("chainAdv")||"null");if(saved&&saved.length===5)done=saved}catch(e){}
@@ -408,7 +408,7 @@ function renderMap(){
   for(var j=0;j<5;j++){
     var st=done[j]?"done":(j===open?"open":"lock");
     var icon=done[j]?"★":(st==="lock"?"🔒":String(j+1));
-    html+='<button type="button" class="isl '+st+'" data-act="lvl" data-v="'+j+'" '+(st==="lock"?'disabled':'')+' aria-label="Island '+(j+1)+': '+LEVELS[j].name+(done[j]?" (done)":st==="lock"?" (locked)":"")+'"><span class="bob float f'+(j+1)+'"><svg viewBox="0 -34 200 180" aria-hidden="true"><use href="#base"/><use href="#d'+j+'" transform="translate(-50,-26) scale(1.5)"/></svg><span class="num">'+icon+'</span></span><span class="lbl">'+LEVELS[j].name+'</span></button>';
+    html+='<button type="button" class="isl '+st+'" data-act="lvl" data-v="'+j+'" '+(st==="lock"?'disabled':'')+' aria-label="Island '+(j+1)+': '+LEVELS[j].name+(done[j]?" (done)":st==="lock"?" (locked)":"")+'"><span class="bob float f'+(j+1)+'"><svg viewBox="0 0 200 146" aria-hidden="true"><use href="#base"/><use href="#d'+j+'" transform="translate(-15,-6) scale(1.15)"/></svg><span class="num">'+icon+'</span></span><span class="lbl">'+LEVELS[j].name+'</span><span class="sub">'+LEVELS[j].sub+'</span></button>';
     if(j<4)html+=chainSvg(done[j],j===justDone);
   }
   $("map").innerHTML=html;
