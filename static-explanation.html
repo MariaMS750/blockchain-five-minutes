@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockchain in 5 Minutes (text backup)</title>
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:20px;color:#2b2540}
+h1{font-size:28px}h2{font-size:21px;margin-top:28px;border-bottom:3px solid #ede7f7;padding-bottom:4px}
+.ar{direction:rtl;font-family:"Noto Naskh Arabic",Tahoma,sans-serif;border-top:1px dashed #bbb;margin-top:8px;padding-top:6px}
+.note{background:#f3eefc;padding:10px 12px;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>Blockchain in 5 Minutes <small>(text backup, no interaction)</small></h1>
+<p class="note">Team ID: <b>T-00</b> (replace with your instructor-issued ID). Fictional example: a food pantry. All names and numbers are made up.</p>
+
+<h2>1. What it is</h2>
+<p>A blockchain is a list of records kept in linked blocks. Each block stores a fingerprint (hash) of the block before it. Change one old block, and the links break, so the change can be noticed.</p>
+<p class="ar">البلوك تشين قائمة سجلات محفوظة في كتل مترابطة. كل كتلة تحفظ بصمة (هاش) الكتلة اللي قبلها. إذا غيّرت كتلة قديمة، تنكسر الروابط، فيمكن ملاحظة التغيير.</p>
+
+<h2>2. How it works (3 parts)</h2>
+<ul>
+<li><b>Fingerprint (hash):</b> same data gives the same fingerprint. Change one letter, and the fingerprint changes. We use SHA-256.</li>
+<li><b>Linked blocks:</b> each block stores the fingerprint of the block before it.</li>
+<li><b>Shared copies:</b> many people keep copies and must agree on new blocks.</li>
+</ul>
+<p class="ar">(١) البصمة: نفس البيانات تعطي نفس البصمة، وتغيير حرف واحد يغيّرها. (٢) الكتل المترابطة: كل كتلة تحفظ بصمة الكتلة السابقة. (٣) النسخ المشتركة: أشخاص كثيرون يحتفظون بنسخ ويجب أن يتفقوا على الكتل الجديدة.</p>
+
+<h2>3. Example: what happens if one old record changes</h2>
+<p>Block 2 says "received 40 baskets". If someone changes it to 35, its fingerprint changes. Block 3 still stores the old fingerprint, so the link breaks. To hide the change, the person must rewrite every later block. Other copies still hold the original chain, so the rewritten copy does not match.</p>
+<p class="ar">الكتلة ٢ تقول "استلام ٤٠ سلة". إذا غُيّرت إلى ٣٥، تتغيّر بصمتها، وتبقى الكتلة ٣ تحفظ البصمة القديمة فينكسر الرابط. لإخفاء التغيير يجب إعادة كتابة كل الكتل اللاحقة، والنسخ الأخرى ما زالت الأصلية فلا تتطابق.</p>
+
+<h2>4. Limits</h2>
+<p>A blockchain shows that a record was not changed <b>after</b> it was written. It does not prove the number was true when typed. Deleting records is very hard, so personal data should not be stored on a chain.</p>
+<p class="ar">البلوك تشين يُظهر أن السجل لم يتغيّر <b>بعد</b> كتابته، لكنه لا يثبت أن الرقم كان صحيحاً عند إدخاله. وحذف السجلات صعب جداً، لذلك لا تُحفظ البيانات الشخصية عليه.</p>
+
+<h2>5. Quick check</h2>
+<p>Question: the chain says "40 baskets received." Does that prove 40 really arrived?<br>
+<b>Answer:</b> No. It shows the record was not changed later, not that the count was right. A second person should check each count before entry.</p>
+
+<h2>6. Community case (fictional food pantry)</h2>
+<p><b>Problem:</b> donors want proof that donations are recorded honestly. Families need help without being exposed.</p>
+<ul>
+<li><b>Benefit:</b> donors can check that old batch records were not secretly changed.</li>
+<li><b>Limit:</b> it cannot prove a typed number was correct; deleting records is hard.</li>
+<li><b>Planning</b> (steering committee): sets the goal and what data is allowed.</li>
+<li><b>Implementation</b> (volunteer tech team): builds and tests the chain before launch.</li>
+<li><b>Management</b> (operations coordinator): enters batches after a second person checks the count.</li>
+<li><b>Governance</b> (chair + privacy adviser): sets the rules and is accountable for the safeguard.</li>
+<li><b>Concern:</b> permanent records could expose families who get food.</li>
+<li><b>Safeguard:</b> no personal data on the chain; only batch totals and districts.</li>
+<li><b>Owner:</b> the committee chair is accountable for this rule.</li>
+</ul>
+
+<h2>7. Sources</h2>
+<ol>
+<li>Yaga, D., Mell, P., Roby, N. &amp; Scarfone, K. (2018). Blockchain Technology Overview, NIST IR 8202. https://doi.org/10.6028/NIST.IR.8202</li>
+<li>NIST (2015). Secure Hash Standard, FIPS 180-4. https://doi.org/10.6028/NIST.FIPS.180-4</li>
+<li>European Data Protection Board (2025). Guidelines 02/2025 on processing of personal data through blockchain technologies. https://www.edpb.europa.eu</li>
+<li>World Food Programme. Building Blocks. https://www.wfp.org/building-blocks</li>
+</ol>
+
+<h2>8. AI use</h2>
+<p>Claude (Anthropic) was used to draft the code and first-draft text. The SHA-256 output was checked against a standard tool; the mechanism was checked against NIST IR 8202. The Arabic wording and novice testing still need a human check.</p>
+</body>
+</html>
