@@ -288,11 +288,20 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
       <p>The team used Claude (Anthropic), an AI assistant, to draft the code and text. Fingerprints are real SHA-256 values, shortened to 4 characters. The game is a simplified model: real blockchains also use digital signatures and agreed rules. Blip the robot uses ready-written answers, not live AI. All names and numbers are made up. Graphics are drawn in code; no borrowed media.</p>
     </div>
 
-    <p><a class="eval off" id="evalBtn" href="#">Rate this website (official form)</a></p>
-    <p style="font-size:15px;color:var(--mute)">Team <b id="teamId">T-00</b>: Raghad Aljadani, Maria Alharbi, Ruba Baskran, Shouq Alabdullah. CPIS 360 project.</p>
+    <p><a class="eval off evalLink" id="evalBtn" href="#">Rate this website (official form)</a></p>
+    <p style="font-size:15px;color:var(--mute)">Team <b id="teamId" class="teamOut">T-00</b>: Raghad Aljadani, Maria Alharbi, Ruba Baskran, Shouq Alabdullah. CPIS 360 project.</p>
   </div>
 </section>
 </main>
+
+<style>
+.foot{border-top:5px solid var(--ink);background:#fff;padding:18px 16px 120px;text-align:center;font-size:15px;color:var(--mute)}
+.foot a{color:var(--ink);font-weight:900}
+</style>
+<footer class="foot">
+  <p><a class="evalLink" href="#">Rate this website (official form)</a></p>
+  <p>Team <b class="teamOut">T-00</b>: Raghad Aljadani, Maria Alharbi, Ruba Baskran, Shouq Alabdullah · CPIS 360 · Made-up example for learning</p>
+</footer>
 
 <style>
 .bot{position:fixed;right:14px;bottom:14px;z-index:40;width:82px;height:82px;border-radius:50%;border:5px solid var(--ink);background:var(--teal);box-shadow:0 6px 0 var(--ink);padding:0;display:grid;place-items:center}
@@ -403,7 +412,7 @@ function renderMap(){
     if(j<4)html+=chainSvg(done[j],j===justDone);
   }
   $("map").innerHTML=html;
-  $("trophy").innerHTML=count()===5?'<div class="trophy"><h2>You are a Chain Master! ★</h2><p>You built a full chain. You learned: blocks hold records, fingerprints change when data changes, links show changes, and many copies keep everyone honest.</p></div>':"";
+  $("trophy").innerHTML=count()===5?'<div class="trophy"><h2>You are a Chain Master! ★</h2><p>You built a full chain. You learned: blocks hold records, fingerprints change when data changes, links show changes, and many copies keep everyone honest.</p><p>In real life, people use blockchains to keep shared records, like charity donations, safe from secret changes.</p><p><a class="eval evalLink'+(EVAL_URL?'':' off')+'" href="'+(EVAL_URL||'#')+'"'+(EVAL_URL?' target="_blank" rel="noopener"':'')+'>Rate this website (official form)</a></p></div>':"";
   justDone=-1;
 }
 
@@ -588,9 +597,9 @@ document.addEventListener("click",function(e){
 });
 
 // ---------- setup ----------
-$("teamId").textContent=TEAM_ID;
-if(EVAL_URL){var ev=$("evalBtn");ev.href=EVAL_URL;ev.target="_blank";ev.rel="noopener";ev.classList.remove("off")}
-else $("evalBtn").addEventListener("click",function(e){e.preventDefault();this.textContent="Evaluation link coming soon"});
+var outs=document.querySelectorAll(".teamOut");for(var q=0;q<outs.length;q++)outs[q].textContent=TEAM_ID;
+var evs=document.querySelectorAll(".evalLink");for(var q2=0;q2<evs.length;q2++){if(EVAL_URL){evs[q2].href=EVAL_URL;evs[q2].target="_blank";evs[q2].rel="noopener";evs[q2].classList.remove("off")}}
+document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest(".evalLink"):null;if(a&&!EVAL_URL){e.preventDefault();a.textContent="Evaluation link coming soon"}});
 renderMap();
 })();
 </script>
