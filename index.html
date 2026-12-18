@@ -32,6 +32,10 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
 .teal{background:var(--teal)}
 .wrap{max-width:860px;margin:0 auto;padding:0 16px}
 .hide{display:none!important}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+.bot svg{animation:float 2.6s ease-in-out infinite alternate}
+.meet .pic svg{animation-duration:2.6s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -76,10 +80,13 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
         <path d="M88 44 Q86 24 100 22 Q114 24 112 40"/><path d="M93 46 Q91 29 100 28 Q108 30 107 42"/><path d="M98 48 Q96 36 100 34 Q103 36 102 46"/><path d="M83 38 Q82 18 100 16 Q117 18 117 34"/>
       </g>
     </g></symbol>
-    <symbol id="d2" viewBox="0 0 200 170"><g fill="none" stroke-linecap="round">
-      <ellipse cx="72" cy="56" rx="17" ry="11" stroke="#2a1d47" stroke-width="10"/><ellipse cx="72" cy="56" rx="17" ry="11" stroke="#e85a9b" stroke-width="5"/>
-      <ellipse cx="100" cy="52" rx="9" ry="16" stroke="#2a1d47" stroke-width="10"/><ellipse cx="100" cy="52" rx="9" ry="16" stroke="#f6cf57" stroke-width="5"/>
-      <ellipse cx="128" cy="56" rx="17" ry="11" stroke="#2a1d47" stroke-width="10"/><ellipse cx="128" cy="56" rx="17" ry="11" stroke="#e85a9b" stroke-width="5"/>
+    <symbol id="d2" viewBox="0 0 200 170"><g stroke="#2a1d47" stroke-width="3" stroke-linejoin="round">
+      <polygon points="38,40 62,28 86,40 62,52" fill="#6f95ea"/><polygon points="38,40 62,52 62,84 38,72" fill="#3b67d4"/><polygon points="62,52 86,40 86,72 62,84" fill="#2a4fae"/>
+      <polygon points="114,40 138,28 162,40 138,52" fill="#6f95ea"/><polygon points="114,40 138,52 138,84 114,72" fill="#3b67d4"/><polygon points="138,52 162,40 162,72 138,84" fill="#2a4fae"/>
+    </g><g fill="none" stroke-linecap="round">
+      <ellipse cx="91" cy="58" rx="9" ry="5.5" stroke="#2a1d47" stroke-width="8"/><ellipse cx="91" cy="58" rx="9" ry="5.5" stroke="#b8c0ca" stroke-width="3.5"/>
+      <ellipse cx="109" cy="58" rx="9" ry="5.5" stroke="#2a1d47" stroke-width="8"/><ellipse cx="109" cy="58" rx="9" ry="5.5" stroke="#b8c0ca" stroke-width="3.5"/>
+      <ellipse cx="100" cy="58" rx="5" ry="8" stroke="#2a1d47" stroke-width="8"/><ellipse cx="100" cy="58" rx="5" ry="8" stroke="#dfe4ea" stroke-width="3.5"/>
     </g></symbol>
     <symbol id="d3" viewBox="0 0 200 170"><g stroke="#2a1d47" stroke-width="3" stroke-linejoin="round">
       <path d="M70 60 Q46 58 52 36 Q60 46 74 50 Z" fill="#f08a3c"/><path d="M52 36 Q50 30 56 28 Q58 38 60 42 Z" fill="#fff"/>
@@ -203,7 +210,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
       <p>A shared record book that is very hard to change secretly. Three tiny ideas:</p>
       <div class="steps3">
         <div class="st3"><span class="n" style="background:var(--pink)">1</span><svg viewBox="55 12 90 68" aria-hidden="true"><use href="#d0" x="0" y="0" width="200" height="170"/></svg><h3>Write it in a block</h3><p>Records like “Mia gave 2 books” go into a box called a block.</p></div>
-        <div class="st3"><span class="n" style="background:var(--teal)">2</span><svg viewBox="50 30 100 50" aria-hidden="true"><use href="#d2" x="0" y="0" width="200" height="170"/></svg><h3>Link the blocks</h3><p>Each block keeps the fingerprint of the one before it, like holding hands.</p></div>
+        <div class="st3"><span class="n" style="background:var(--teal)">2</span><svg viewBox="34 22 132 66" aria-hidden="true"><use href="#d2" x="0" y="0" width="200" height="170"/></svg><h3>Link the blocks</h3><p>Each block keeps the fingerprint of the one before it, like holding hands.</p></div>
         <div class="st3"><span class="n" style="background:#8a6bd0">3</span><svg viewBox="52 24 100 56" aria-hidden="true"><use href="#d4" x="0" y="0" width="200" height="170"/></svg><h3>Everyone keeps a copy</h3><p>Lots of friends keep the same book, so a secret change is easy to spot.</p></div>
       </div>
     </div>
@@ -237,7 +244,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
         <rect x="47" y="2" width="6" height="12" fill="#2a1d47"/><circle cx="50" cy="5" r="5" fill="#f6cf57" stroke="#2a1d47" stroke-width="3"/>
         <rect x="16" y="14" width="68" height="54" rx="20" fill="#5bbfae" stroke="#2a1d47" stroke-width="5"/>
         <rect x="26" y="26" width="48" height="30" rx="12" fill="#2a1d47"/>
-        <rect x="35" y="33" width="10" height="13" rx="3" fill="#f6cf57"/><rect x="55" y="33" width="10" height="13" rx="3" fill="#f6cf57"/>
+        <rect class="eye" x="35" y="33" width="10" height="13" rx="3" fill="#f6cf57"/><rect class="eye" x="55" y="33" width="10" height="13" rx="3" fill="#f6cf57"/>
         <path d="M43 50 q7 4 14 0" stroke="#e85a9b" stroke-width="3" fill="none" stroke-linecap="round"/>
         <rect x="10" y="34" width="8" height="16" rx="4" fill="#e85a9b" stroke="#2a1d47" stroke-width="3"/><rect x="82" y="34" width="8" height="16" rx="4" fill="#e85a9b" stroke="#2a1d47" stroke-width="3"/>
         <rect x="30" y="70" width="40" height="24" rx="10" fill="#fff" stroke="#2a1d47" stroke-width="5"/>
@@ -399,7 +406,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
     <rect x="47" y="4" width="6" height="12" fill="#2a1d47"/><circle cx="50" cy="6" r="6" fill="#f6cf57" stroke="#2a1d47" stroke-width="3"/>
     <rect x="16" y="16" width="68" height="54" rx="20" fill="#fff" stroke="#2a1d47" stroke-width="5"/>
     <rect x="26" y="28" width="48" height="30" rx="12" fill="#2a1d47"/>
-    <rect x="36" y="36" width="9" height="12" rx="3" fill="#f6cf57"/><rect x="55" y="36" width="9" height="12" rx="3" fill="#f6cf57"/>
+    <rect class="eye" x="36" y="36" width="9" height="12" rx="3" fill="#f6cf57"/><rect class="eye" x="55" y="36" width="9" height="12" rx="3" fill="#f6cf57"/>
     <rect x="30" y="72" width="40" height="22" rx="10" fill="#fff" stroke="#2a1d47" stroke-width="5"/>
     <circle cx="50" cy="83" r="5" fill="#e85a9b"/>
   </svg>
