@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chain Adventure</title>
-<meta name="claude:search" content="A simple learning game for children about how a blockchain works. Players finish five short levels on a map whose stops are joined by a chain: pack a block, see a fingerprint change, link blocks, catch a sneaky change and compare copies. A small helper robot answers questions. Bright cartoon style.">
+<meta name="claude:search" content="A simple learning game for university beginners about how a blockchain works. Players finish seven short levels on a map of floating islands joined by a chain: pack a block, see a fingerprint change, link blocks, mine, catch a sneaky change, compare copies and take a quiz. A small helper robot answers questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE playful kids' game, short words, big buttons
+/* VOICE playful game for university beginners, short words, big buttons
    IDEA a board-game map of islands joined by a real chain; each finished level adds a link
    PICTURE the map path with chain links, and each level's small puzzle
    COLOUR cream ground, navy ink outlines, pink, yellow and teal pieces, sky blue map
@@ -242,7 +242,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
       <g class="float f3"><use href="#isl" x="80" y="200" width="130" height="110" style="--c1:#ffc2dc;--c2:#ff8fb0;--c3:#e85a9b"/></g>
     </svg>
     <div class="wrap">
-      <div class="badge">★ A game for curious kids ★</div>
+      <div class="badge">★ A game for blockchain beginners ★</div>
       <h1>Learn how blockchain works, one block at a time!</h1>
       <p>Hop across 7 floating islands. Each one you finish adds a new link to your chain.</p>
       <div class="btns">
@@ -280,7 +280,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
       <div class="map" id="map" aria-label="Quest map"></div>
       <div id="trophy"></div>
       <div class="mapfoot">
-        <button type="button" data-act="grown">For grown-ups</button>
+        <button type="button" data-act="grown">Real-world case &amp; sources</button>
         <button type="button" data-act="resetAll">Start over</button>
       </div>
     </div>
@@ -312,7 +312,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
       <div>
         <small>Your guide</small>
         <h2 id="h-meet">Meet Blip, the mini robot</h2>
-        <p>Blip loves questions! Ask what a fingerprint is, how mining works or why people cannot cheat. Blip answers in kid-friendly words and gives hints when you are stuck. (Blip uses ready-made answers, so it only knows about blockchains.)</p>
+        <p>Blip loves questions! Ask what a fingerprint is, how mining works or why people cannot cheat. Blip answers in simple words and gives hints when you are stuck. (Blip uses ready-made answers, so it only knows about blockchains.)</p>
         <div class="qchips">
           <button type="button" data-act="askChip">What is a blockchain?</button>
           <button type="button" data-act="askChip">How does mining work?</button>
@@ -386,7 +386,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
 <section id="grown" class="hide">
   <div class="wrap grown">
     <button type="button" data-act="map" style="min-height:44px;padding:6px 14px;font-size:16px">← Map</button>
-    <h2>For grown-ups</h2>
+    <h2>Real-world case &amp; sources</h2>
     <p>This game teaches one idea: a blockchain makes it easy to notice when an old record is changed. It does <b>not</b> prove a record was true when it was written.</p>
 
     <div class="gcard">
@@ -427,7 +427,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
     </div>
 
     <p><a class="eval off evalLink" id="evalBtn" href="#">Rate this website (official form)</a></p>
-    <p style="font-size:15px;color:var(--mute)">Team <b id="teamId" class="teamOut">T-00</b>: Raghad Aljadani, Maria Alharbi, Ruba Baskran, Shouq Alabdullah. CPIS 360 project.</p>
+    <p style="font-size:15px;color:var(--mute)">Team <b id="teamId" class="teamOut">6</b>: Raghad Aljadani, Maria Alharbi, Ruba Baskran, Shouq Alabdullah. CPIS 360 project.</p>
   </div>
 </section>
 </main>
@@ -438,7 +438,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
 </style>
 <footer class="foot">
   <p><a class="evalLink" href="#">Rate this website (official form)</a></p>
-  <p>Team <b class="teamOut">T-00</b>: Raghad Aljadani, Maria Alharbi, Ruba Baskran, Shouq Alabdullah · CPIS 360 · Made-up example for learning</p>
+  <p>Team <b class="teamOut">6</b>: Raghad Aljadani, Maria Alharbi, Ruba Baskran, Shouq Alabdullah · CPIS 360 · Made-up example for learning</p>
 </footer>
 
 <style>
@@ -483,7 +483,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
 <script>
 (function(){
 /* ===== TEAM SETTINGS: edit these two lines ===== */
-var TEAM_ID = "T-00";      // your instructor-issued team ID
+var TEAM_ID = "6";      // your instructor-issued team ID
 var EVAL_URL = "";         // official evaluation link
 /* ============================================== */
 
@@ -633,7 +633,7 @@ var R={
     html+='<div class="books">';
     people.forEach(function(p,i){var cls=s.odd&&i===1?'pink':(s.odd?'teal':'');html+='<button type="button" class="book '+cls+'" data-act="copy" data-v="'+i+'" id="cp'+i+'"><span class="nm">'+p[0]+'</span>Last fingerprint<br><span class="fp">'+p[1]+'</span></button>'});
     html+='</div><div class="say '+(s.bad?'bad':'')+'" id="say">'+s.say+'</div>';
-    if(s.odd)html+=winBox('Many people keep the same copy, so one changed copy is easy to spot. The other copies agree, so they keep the real chain.');
+    if(s.odd)html+=winBox('Many people keep the same copy, so one changed copy is easy to spot.<br><br><b>In real networks</b>, computers do not just count matching copies. Each one checks every new block against agreed <b>validation rules</b>, and a <b>consensus</b> method (like proof of work) decides which history is accepted.');
     return html;
   },
   6:function(){
@@ -679,10 +679,10 @@ function showWin(){var w=$("win");if(w)w.scrollIntoView({behavior:"smooth",block
 var KB=[
   {k:["blockchain"],a:"A blockchain is a list of records kept in blocks. Each block holds the fingerprint of the block before it, like links in a chain. Many people keep copies."},
   {k:["block","box"],a:"A block is like a box of records, for example “Mia gave 2 books”. When it is full it is closed and joined to the chain."},
-  {k:["fingerprint","hash","code","sha"],a:"A fingerprint (grown-ups say “hash”) is a short code made from the words in a block. Same words give the same code. Change one letter and the code is totally different."},
+  {k:["fingerprint","hash","code","sha"],a:"A fingerprint (also called a hash) is a short code made from the words in a block. Same words give the same code. Change one letter and the code is totally different."},
   {k:["link","linked","order","before"],a:"Each block writes down the fingerprint of the block before it. That makes a link. If an old block changes, its fingerprint changes and the next link breaks."},
   {k:["change","cheat","fox","sneaky","hack","trick","can’t","can't"],a:"If someone changes an old block, its fingerprint changes. The next block still has the old fingerprint, so the link breaks and everyone can see it."},
-  {k:["copy","copies","friends","share","computer","node"],a:"Lots of people keep the same copy of the chain. If one copy is different, the others can see it does not match."},
+  {k:["copy","copies","friends","share","computer","node","consensus","validat","agree"],a:"Lots of computers keep a copy of the chain. If one copy is different, the others can see it. Real networks also check each new block against agreed rules, and a consensus method decides which history everyone accepts."},
   {k:["true","prove","proof","lie","wrong"],a:"Good question! A blockchain shows a record was not changed later. It cannot check if the record was right in the first place. Someone still has to count carefully."},
   {k:["bitcoin","money","crypto","coin"],a:"Bitcoin is a kind of digital money that uses a blockchain to keep track of who paid whom. But blockchains can store other records too, like a toy library list."},
   {k:["mine","mining","miner"],a:"In some blockchains, special computers solve a hard puzzle before adding a new block. That is called mining. It makes cheating slow and costly."},
@@ -757,7 +757,7 @@ document.addEventListener("click",function(e){
   }
   else if(cur===5&&a==="copy"){
     if(L.odd)return;
-    if(n===1){L.odd=true;L.bad=false;L.say="Yes! Max's copy is different. Sneaky Fox changed it. The other three match, so they keep the real chain.";draw();showWin()}
+    if(n===1){L.odd=true;L.bad=false;L.say="Yes! Max's copy is different. Sneaky Fox changed it, so it breaks the rules and does not match.";draw();showWin()}
     else{L.bad=true;L.say=["Leo","","Mia","Zoe"][n]+"'s copy matches two others. Look for the one that does not match.";draw("cp"+n);shake("cp"+n)}
   }
   else if(cur===3&&a==="mine"){
