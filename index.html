@@ -280,6 +280,7 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
       <div class="map" id="map" aria-label="Quest map"></div>
       <div id="trophy"></div>
       <div class="mapfoot">
+        <button type="button" data-act="rename">Change my name</button>
         <button type="button" data-act="grown">Real-world case &amp; sources</button>
         <button type="button" data-act="resetAll">Start over</button>
       </div>
@@ -459,6 +460,29 @@ button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 
 .ask input{flex:1;font:inherit;font-size:16px;border:3px solid var(--ink);border-radius:999px;padding:8px 14px;min-height:46px}
 .ask button{min-height:46px;padding:6px 16px;box-shadow:0 3px 0 var(--ink)}
 </style>
+<style>
+.modal{position:fixed;inset:0;z-index:60;background:rgba(42,29,71,.55);display:grid;place-items:center;padding:16px}
+.modal.hide{display:none}
+.mbox{background:#fff;border:5px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:22px;width:min(100%,400px);text-align:center}
+.mbox svg{width:84px;height:84px;margin:-60px auto 6px;display:block;background:var(--teal);border:5px solid var(--ink);border-radius:50%;padding:6px}
+.mbox h2{font-size:28px;margin-bottom:6px}
+.mbox input{width:100%;font:inherit;font-size:20px;font-weight:700;text-align:center;border:4px solid var(--ink);border-radius:999px;padding:10px 16px;margin:10px 0 14px}
+.mbox .row{justify-content:center}
+.toast{position:fixed;left:50%;top:84px;z-index:55;transform:translate(-50%,-30px);opacity:0;background:var(--yel);border:4px solid var(--ink);border-radius:999px;padding:10px 22px;font-weight:900;box-shadow:0 5px 0 var(--ink);transition:.35s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.hello{font-weight:900;color:var(--deep,#2a1d47)}
+.say .who{font-weight:900}
+</style>
+<div class="modal hide" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nmTitle">
+  <form class="mbox" id="nameForm">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="14" width="68" height="54" rx="20" fill="#fff" stroke="#2a1d47" stroke-width="5"/><rect x="26" y="26" width="48" height="30" rx="12" fill="#2a1d47"/><rect class="eye" x="35" y="33" width="10" height="13" rx="3" fill="#f6cf57"/><rect class="eye" x="55" y="33" width="10" height="13" rx="3" fill="#f6cf57"/><rect x="30" y="72" width="40" height="22" rx="10" fill="#fff" stroke="#2a1d47" stroke-width="5"/></svg>
+    <h2 id="nmTitle">Hi! I am Blip.</h2>
+    <p>What is your name?</p>
+    <input id="nameIn" type="text" maxlength="20" autocomplete="given-name" placeholder="Type your name" aria-label="Your name">
+    <div class="row"><button class="pink" type="submit">Let’s play!</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="bot" id="botBtn" type="button" data-act="chat" aria-label="Ask Blip the robot" aria-expanded="false">
   <span class="dot"></span>
   <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -530,6 +554,14 @@ var LEVELS=[
   {name:"Champion quiz",sub:"Show what you learned",d:"dc"}
 ];
 var N=LEVELS.length;
+var NAME="";try{NAME=localStorage.getItem("chainAdvName")||""}catch(e){}
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function nm(){return NAME||"friend"}
+var CHEERS=["Well done","Great job","Awesome","You did it","Super work","Brilliant","Amazing"];
+var OOPS=["Don’t worry","Almost there","Keep going","Nice try","No problem"];
+var pending=null,toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on")},2800)}
+function askName(then){pending=then||null;$("nameIn").value=NAME;$("nameModal").classList.remove("hide");setTimeout(function(){$("nameIn").focus()},50)}
 var SIZES=[56,62,54,50,58,52,60];
 function blank(){var a=[];for(var i=0;i<N;i++)a.push(false);return a}
 var done=blank(),justDone=-1,cur=0,L={};
@@ -555,7 +587,7 @@ function renderMap(){
     if(j<N-1)html+=chainSvg(done[j],j===justDone);
   }
   $("map").innerHTML=html;
-  $("trophy").innerHTML=count()===N?'<div class="trophy"><h2>You are a Chain Master! ★</h2><p>You built a full chain. You learned: blocks hold records, fingerprints change when data changes, links show changes, and many copies keep everyone honest.</p><p>In real life, people use blockchains to keep shared records, like charity donations, safe from secret changes.</p><p><a class="eval evalLink'+(EVAL_URL?'':' off')+'" href="'+(EVAL_URL||'#')+'"'+(EVAL_URL?' target="_blank" rel="noopener"':'')+'>Rate this website (official form)</a></p></div>':"";
+  $("trophy").innerHTML=count()===N?'<div class="trophy"><h2>You are a Chain Master, '+esc(nm())+'! ★</h2><p>You built a full chain. You learned: blocks hold records, fingerprints change when data changes, links show changes, and many copies keep everyone honest.</p><p>In real life, people use blockchains to keep shared records, like charity donations, safe from secret changes.</p><p><a class="eval evalLink'+(EVAL_URL?'':' off')+'" href="'+(EVAL_URL||'#')+'"'+(EVAL_URL?' target="_blank" rel="noopener"':'')+'>Rate this website (official form)</a></p></div>':"";
   justDone=-1;
 }
 
@@ -563,7 +595,7 @@ function head(i,goal){
   return '<div class="lhead"><button type="button" class="back" data-act="map">← Map</button><h2 style="margin:0">Level '+(i+1)+'</h2></div>'+
     '<h3>'+LEVELS[i].name+'</h3><div class="goal">'+goal+'</div>';
 }
-function winBox(lesson){return '<div class="win" id="win"><h2>Level complete! ★</h2><p>'+lesson+'</p><button class="pink" type="button" data-act="finish">Add the link to my map →</button></div>'}
+function winBox(lesson){return '<div class="win" id="win"><h2>'+CHEERS[cur%CHEERS.length]+', '+esc(nm())+'! ★</h2><p style="font-weight:900;margin-bottom:6px">You passed Level '+(cur+1)+'.</p><p>'+lesson+'</p><button class="pink" type="button" data-act="finish">Add the link to my map →</button></div>'}
 
 // ---------- levels ----------
 var R={
@@ -667,8 +699,11 @@ var START_STATE={
   6:function(){return{q:0,say:"",bad:false}}
 };
 function openLevel(i){cur=i;L=START_STATE[i]();show("level");draw()}
+var oopsN=0;
 function draw(focusId){
   $("stage").innerHTML=R[cur]();
+  var bads=$("stage").querySelectorAll(".say.bad");
+  for(var bi=0;bi<bads.length;bi++){if(!bads[bi].textContent)continue;var w=document.createElement("span");w.className="who";w.textContent=OOPS[oopsN%OOPS.length]+", "+nm()+"! ";bads[bi].insertBefore(w,bads[bi].firstChild);oopsN++}
   if(focusId&&$(focusId))$(focusId).focus();
   if(chatOpen)chips();
 }
@@ -720,23 +755,29 @@ function chips(){
 }
 function openChat(){
   chatOpen=true;$("chat").classList.remove("hide");$("botBtn").setAttribute("aria-expanded","true");
-  if(!greeted){addMsg("Hi! I am Blip. Ask me anything about blockchains!","b");greeted=true}
+  if(!greeted){addMsg("Hi "+nm()+"! I am Blip. Ask me anything about blockchains!","b");greeted=true}
   chips();
 }
 function closeChat(){chatOpen=false;$("chat").classList.add("hide");$("botBtn").setAttribute("aria-expanded","false")}
 function ask(q){q=q.trim();if(!q)return;addMsg(q,"u");var a=answer(q);setTimeout(function(){addMsg(a,"b")},250)}
+$("nameForm").addEventListener("submit",function(e){e.preventDefault();var v=$("nameIn").value.replace(/\s+/g," ").trim().slice(0,20);
+  NAME=v||"Explorer";try{localStorage.setItem("chainAdvName",NAME)}catch(er){}
+  $("nameModal").classList.add("hide");toast("Nice to meet you, "+NAME+"! Let’s go!");if(greeted){addMsg("Hi "+NAME+"!","b")}
+  var f=pending;pending=null;if(f)f()});
+$("nameModal").addEventListener("click",function(e){if(e.target===this&&NAME){this.classList.add("hide");pending=null}});
 $("askForm").addEventListener("submit",function(e){e.preventDefault();ask($("askIn").value);$("askIn").value=""});
 
 // ---------- clicks ----------
 document.addEventListener("click",function(e){
   var el=e.target.closest?e.target.closest("[data-act]"):null;if(!el)return;
   var a=el.getAttribute("data-act"),v=el.getAttribute("data-v"),n=v===null?null:Number(v);
-  if(a==="play"){openLevel(nextOpen())}
-  else if(a==="lvl"){openLevel(n)}
+  if(a==="play"){if(!NAME){askName(function(){openLevel(nextOpen())});return}openLevel(nextOpen())}
+  else if(a==="lvl"){if(!NAME){askName(function(){openLevel(n)});return}openLevel(n)}
+  else if(a==="rename"){askName(null)}
   else if(a==="map"){show("home");renderMap()}
   else if(a==="grown"){show("grown")}
   else if(a==="resetAll"){done=blank();save();renderMap()}
-  else if(a==="finish"){done[cur]=true;justDone=cur<N-1?cur:-1;save();show("home");renderMap();var m=$("map").querySelectorAll(".isl")[Math.min(cur+1,N-1)];if(m)m.scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(a==="finish"){toast(CHEERS[(cur+3)%CHEERS.length]+", "+nm()+"! Level "+(cur+1)+" passed ★");done[cur]=true;justDone=cur<N-1?cur:-1;save();show("home");renderMap();var m=$("map").querySelectorAll(".isl")[Math.min(cur+1,N-1)];if(m)m.scrollIntoView({behavior:"smooth",block:"center"})}
   else if(a==="chat"){chatOpen?closeChat():openChat()}
   else if(a==="chatClose"){closeChat()}
   else if(a==="chip"){ask(el.textContent)}
@@ -777,6 +818,7 @@ var outs=document.querySelectorAll(".teamOut");for(var q=0;q<outs.length;q++)out
 var evs=document.querySelectorAll(".evalLink");for(var q2=0;q2<evs.length;q2++){if(EVAL_URL){evs[q2].href=EVAL_URL;evs[q2].target="_blank";evs[q2].rel="noopener";evs[q2].classList.remove("off")}}
 document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest(".evalLink"):null;if(a&&!EVAL_URL){e.preventDefault();a.textContent="Evaluation link coming soon"}});
 renderMap();
+if(NAME)setTimeout(function(){toast("Welcome back, "+NAME+"!")},600);
 })();
 </script>
 </body>
